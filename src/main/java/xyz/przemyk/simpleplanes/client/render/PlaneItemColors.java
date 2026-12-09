@@ -1,7 +1,9 @@
 package xyz.przemyk.simpleplanes.client.render;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -13,7 +15,10 @@ import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.client.model.data.ModelData;
 import xyz.przemyk.simpleplanes.setup.SimplePlanesComponents;
 
+import javax.annotation.Nullable;
 import java.util.HashMap;
+import java.util.List;
+import java.util.NoSuchElementException;
 
 public class PlaneItemColors {
     public static final HashMap<Block, Integer> cachedColors = new HashMap<>();
@@ -21,6 +26,30 @@ public class PlaneItemColors {
 
     public static void clearCache() {
         cachedColors.clear();
+    }
+
+    @Nullable
+    static TextureAtlasSprite getMaterialSprite(Block block) {
+        if (block == null) {
+            return null;
+        }
+
+        BakedModel model = Minecraft.getInstance().getModelManager()
+            .getModel(new ModelResourceLocation(BuiltInRegistries.BLOCK.getKey(block), "inventory"));
+        if (model == null) {
+            return null;
+        }
+
+        RandomSource random = RandomSource.create();
+        List<BakedQuad> quads = model.getQuads(null, Direction.SOUTH, random, ModelData.EMPTY, null);
+        if (quads == null || quads.isEmpty()) {
+            quads = model.getQuads(null, null, random, ModelData.EMPTY, null);
+        }
+        if (quads != null && !quads.isEmpty()) {
+            return quads.getFirst().getSprite();
+        }
+
+        return model.getParticleIcon(ModelData.EMPTY);
     }
 
     public static int getColor(ItemStack itemStack, int tintIndex) {
@@ -37,9 +66,11 @@ public class PlaneItemColors {
                 }
 
                 try {
-                    TextureAtlasSprite sprite = Minecraft.getInstance().getModelManager()
-                        .getModel(new ModelResourceLocation(BuiltInRegistries.BLOCK.getKey(block), "inventory"))
-                        .getQuads(null, Direction.SOUTH, RandomSource.create(), ModelData.EMPTY, null).getFirst().getSprite();
+                    TextureAtlasSprite sprite = getMaterialSprite(block);
+                    if (sprite == null) {
+                        cachedColors.put(block, DEFAULT_COLOR);
+                        return DEFAULT_COLOR;
+                    }
 
                     int g = 0;
                     int b = 0;
@@ -73,7 +104,7 @@ public class PlaneItemColors {
                     cachedColors.put(block, redo);
                     return redo;
 
-                } catch (IndexOutOfBoundsException | IllegalArgumentException exception) {
+                } catch (IndexOutOfBoundsException | IllegalArgumentException | NoSuchElementException | NullPointerException exception) {
                     cachedColors.put(block, DEFAULT_COLOR);
                     return DEFAULT_COLOR;
                 }
