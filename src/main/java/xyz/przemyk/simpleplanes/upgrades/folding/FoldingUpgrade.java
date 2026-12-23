@@ -1,17 +1,12 @@
 package xyz.przemyk.simpleplanes.upgrades.folding;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.Sheets;
 import xyz.przemyk.simpleplanes.client.render.PlaneRenderState;
 import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
-import xyz.przemyk.simpleplanes.client.render.UpgradesModels;
 import xyz.przemyk.simpleplanes.entities.PlaneEntity;
 import xyz.przemyk.simpleplanes.setup.SimplePlanesEntities;
 import xyz.przemyk.simpleplanes.setup.SimplePlanesItems;
@@ -44,8 +39,7 @@ public class FoldingUpgrade extends Upgrade {
         }
 
         matrixStack.rotate(Axis.XP.rotationDegrees(-90));
-        collector.submitModelPart(UpgradesModels.SHULKER_FOLDING.root().getChild("lid"), matrixStack, Sheets.DEFAULT_SHULKER_TEXTURE_LOCATION.renderType(RenderTypes::entityCutout), renderState.lightCoords, OverlayTexture.NO_OVERLAY,
-                Minecraft.getInstance().getAtlasManager().get(Sheets.DEFAULT_SHULKER_TEXTURE_LOCATION));
+        renderState.drawShulkerLid(matrixStack, collector);
         matrixStack.popPose();
     }
 

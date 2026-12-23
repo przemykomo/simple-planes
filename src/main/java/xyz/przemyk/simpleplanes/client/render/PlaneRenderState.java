@@ -1,8 +1,9 @@
 package xyz.przemyk.simpleplanes.client.render;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.Sheets;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.Model;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.block.BlockModelRenderState;
 import net.minecraft.client.renderer.block.model.BlockDisplayContext;
@@ -20,7 +21,8 @@ public class PlaneRenderState extends EntityRenderState {
     public float partialTicks;
     public float propellerRotation;
 
-    public void draw(Model<? super PlaneRenderState> model, PoseStack poseStack, SubmitNodeCollector collector, RenderType renderType) {
+    // typed with our own base: a dedicated server must verify upgrade classes without loading client ones
+    public void draw(PlanePart model, PoseStack poseStack, SubmitNodeCollector collector, RenderType renderType) {
         collector.submitModel(model, this, poseStack, renderType, lightCoords, OverlayTexture.NO_OVERLAY, outlineColor);
     }
 
@@ -28,5 +30,10 @@ public class PlaneRenderState extends EntityRenderState {
         BlockModelRenderState model = new BlockModelRenderState();
         Minecraft.getInstance().getBlockModelResolver().update(model, block, BLOCK_CONTEXT);
         model.submit(poseStack, collector, lightCoords, OverlayTexture.NO_OVERLAY, outlineColor);
+    }
+
+    public void drawShulkerLid(PoseStack poseStack, SubmitNodeCollector collector) {
+        collector.submitModelPart(UpgradesModels.SHULKER_FOLDING.root().getChild("lid"), poseStack, Sheets.DEFAULT_SHULKER_TEXTURE_LOCATION.renderType(RenderTypes::entityCutout), lightCoords, OverlayTexture.NO_OVERLAY,
+                Minecraft.getInstance().getAtlasManager().get(Sheets.DEFAULT_SHULKER_TEXTURE_LOCATION));
     }
 }
