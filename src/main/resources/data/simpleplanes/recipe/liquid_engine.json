@@ -1,31 +1,19 @@
 {
-    "type": "minecraft:crafting_shaped",
-    "pattern": [
-        "iOi",
-        "BLB",
-        "HcH"
-    ],
-    "key": {
-        "i": {
-            "tag": "c:ingots/iron"
-        },
-        "O": {
-            "item": "simpleplanes:propeller"
-        },
-        "B": {
-            "item": "minecraft:bucket"
-        },
-        "L": {
-            "item": "minecraft:blast_furnace"
-        },
-        "H": {
-            "item": "minecraft:heavy_weighted_pressure_plate"
-        },
-        "c": {
-            "tag": "c:ingots/copper"
-        }
-    },
-    "result": {
-        "id": "simpleplanes:liquid_engine"
-    }
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "iOi",
+    "BLB",
+    "HcH"
+  ],
+  "key": {
+    "i": "#c:ingots/iron",
+    "O": "simpleplanes:propeller",
+    "B": "minecraft:bucket",
+    "L": "minecraft:blast_furnace",
+    "H": "minecraft:heavy_weighted_pressure_plate",
+    "c": "#c:ingots/copper"
+  },
+  "result": {
+    "id": "simpleplanes:liquid_engine"
+  }
 }

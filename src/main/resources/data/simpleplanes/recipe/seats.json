@@ -1,21 +1,15 @@
 {
-    "type": "minecraft:crafting_shaped",
-    "pattern": [
-        "CCC",
-        "SPS"
-    ],
-    "key": {
-        "S": {
-            "tag": "c:slimeballs"
-        },
-        "C": {
-            "tag": "minecraft:planks"
-        },
-        "P": {
-            "item": "minecraft:phantom_membrane"
-        }
-    },
-    "result": {
-        "id": "simpleplanes:seats"
-    }
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CCC",
+    "SPS"
+  ],
+  "key": {
+    "S": "#c:slimeballs",
+    "C": "#minecraft:planks",
+    "P": "minecraft:phantom_membrane"
+  },
+  "result": {
+    "id": "simpleplanes:seats"
+  }
 }

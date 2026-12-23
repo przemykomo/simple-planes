@@ -1,20 +1,16 @@
 {
-    "type": "minecraft:crafting_shaped",
-    "pattern": [
-        "i i",
-        "bib",
-        "ibi"
-    ],
-    "key": {
-        "i": {
-            "tag": "c:ingots/iron"
-        },
-        "b": {
-            "tag": "c:storage_blocks/iron"
-        }
-    },
-    "result": {
-        "id": "simpleplanes:armor",
-        "count": 1
-    }
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "i i",
+    "bib",
+    "ibi"
+  ],
+  "key": {
+    "i": "#c:ingots/iron",
+    "b": "#c:storage_blocks/iron"
+  },
+  "result": {
+    "id": "simpleplanes:armor",
+    "count": 1
+  }
 }
