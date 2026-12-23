@@ -48,6 +48,12 @@ public record PlaneWorkbenchRecipe(Ingredient ingredient, int ingredientAmount,
         return "";
     }
 
+    // the workbench has its own book: keeps the vanilla recipe book from warning about these
+    @Override
+    public boolean isSpecial() {
+        return true;
+    }
+
     @Override
     public PlacementInfo placementInfo() {
         return PlacementInfo.NOT_PLACEABLE;
