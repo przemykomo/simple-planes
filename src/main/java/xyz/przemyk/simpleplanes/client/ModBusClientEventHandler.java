@@ -37,6 +37,11 @@ public class ModBusClientEventHandler {
     }
 
     @SubscribeEvent
+    public static void tiltPassengers(net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent event) {
+        PassengerTilt.register(event);
+    }
+
+    @SubscribeEvent
     public static void planeColor(RegisterColorHandlersEvent.ItemTintSources event) {
         event.register(Identifier.fromNamespaceAndPath(SimplePlanesMod.MODID, "plane_material"), PlaneItemColors.CODEC);
     }

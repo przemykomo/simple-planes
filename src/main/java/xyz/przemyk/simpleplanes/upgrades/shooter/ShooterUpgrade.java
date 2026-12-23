@@ -47,7 +47,7 @@ public class ShooterUpgrade extends Upgrade {
         Vector3f motion1 = planeEntity.transformPos(new Vector3f(0, -0.25f, (float) (1 + planeEntity.getDeltaMovement().length())));
         Vec3 motion = new Vec3(motion1);
         Level level = player.level();
-        RandomSource random = level.random;
+        RandomSource random = level.getRandom();
 
         Vector3f pos = planeEntity.transformPos(new Vector3f(0.0f, 1.8f, 2.0f));
         updateClient();
@@ -94,7 +94,7 @@ public class ShooterUpgrade extends Upgrade {
             if (blockpos != null) {
                 EyeOfEnder eyeOfEnder = new EyeOfEnder(level, x, y, z);
                 eyeOfEnder.setItem(itemStack);
-                eyeOfEnder.signalTo(blockpos);
+                eyeOfEnder.signalTo(Vec3.atCenterOf(blockpos));
                 level.addFreshEntity(eyeOfEnder);
                 level.playSound(null, x, y, z, SoundEvents.ENDER_EYE_LAUNCH, SoundSource.NEUTRAL, 0.5f, 0.4f / random.nextFloat() * 0.4f + 0.8f);
                 if (!player.isCreative()) {

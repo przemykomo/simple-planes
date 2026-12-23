@@ -39,7 +39,7 @@ public class PlaneWorkbenchRecipeCategory extends AbstractRecipeCategory<PlaneWo
                 Ingredient.of(Arrays.stream(recipe.ingredient().getItems()).map(itemStack ->
                     new ItemStack(itemStack.getItem(), recipe.ingredientAmount())))).setStandardSlotBackground();
             builder.addInputSlot(50, 1).addIngredients(Ingredient.of(materialStackStream)).setStandardSlotBackground();
-            builder.addOutputSlot(108, 1).addItemStack(recipe.result()).setStandardSlotBackground();
+            builder.addOutputSlot(108, 1).addItemStack(recipe.resultStack()).setStandardSlotBackground();
         });
     }
 

@@ -124,7 +124,7 @@ public class PlaneWorkbenchContainer extends AbstractContainerMenu {
             if (recipe.canCraft(ingredientStack, materialStack) && materialItem instanceof BlockItem blockItem &&
                 blockItem.getBlock().builtInRegistryHolder().is(PLANE_MATERIALS_TAG)) {
 
-                result = recipe.result().copy();
+                result = recipe.resultStack().copy();
                 Block block = blockItem.getBlock();
                 resultItemTag.putString("material", BuiltInRegistries.BLOCK.getKey(block).toString());
                 result.set(SimplePlanesComponents.ENTITY_TAG, resultItemTag);

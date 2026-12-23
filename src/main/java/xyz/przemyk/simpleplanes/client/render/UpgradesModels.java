@@ -12,7 +12,7 @@ import xyz.przemyk.simpleplanes.upgrades.seats.*;
 import java.util.HashMap;
 
 public class UpgradesModels {
-    public static ShulkerModel<?> SHULKER_FOLDING;
+    public static ShulkerModel SHULKER_FOLDING;
     public static SeatsModel SEATS;
     public static LargeSeatsModel LARGE_SEATS;
     public static CargoSeatsModel CARGO_SEATS;
@@ -25,8 +25,8 @@ public class UpgradesModels {
 
     public static final HashMap<UpgradeType, ModelEntry> MODEL_ENTRIES = new HashMap<>();
 
-    public record ModelEntry(EntityModel<PlaneEntity> normal, Identifier normalTexture,
-                             EntityModel<PlaneEntity> large, Identifier largeTexture,
-                             EntityModel<PlaneEntity> heli, Identifier heliTexture,
-                             EntityModel<PlaneEntity> cargo, Identifier cargoTexture) {}
+    public record ModelEntry(PlaneModel normal, Identifier normalTexture,
+                             PlaneModel large, Identifier largeTexture,
+                             PlaneModel heli, Identifier heliTexture,
+                             PlaneModel cargo, Identifier cargoTexture) {}
 }

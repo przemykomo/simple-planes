@@ -1,6 +1,9 @@
 package xyz.przemyk.simpleplanes.recipes;
 
-import net.minecraft.core.HolderLookup;
+import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.crafting.PlacementInfo;
+import net.minecraft.world.item.crafting.RecipeBookCategories;
+import net.minecraft.world.item.crafting.RecipeBookCategory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
@@ -8,39 +11,54 @@ import xyz.przemyk.simpleplanes.setup.SimplePlanesRecipes;
 
 public record PlaneWorkbenchRecipe(Ingredient ingredient, int ingredientAmount,
                                    int materialAmount,
-                                   ItemStack result) implements Recipe<RecipeInput> {
+                                   ItemStackTemplate result) implements Recipe<RecipeInput> {
 
     public boolean canCraft(ItemStack ingredientStack, ItemStack materialStack) {
         return ingredientStack.getCount() >= ingredientAmount && materialStack.getCount() >= materialAmount && ingredient.test(ingredientStack);
     }
 
     @Override
-    public RecipeSerializer<?> getSerializer() {
+    public RecipeSerializer<PlaneWorkbenchRecipe> getSerializer() {
         return SimplePlanesRecipes.PLANE_WORKBENCH_RECIPE_SERIALIZER.get();
     }
 
     @Override
-    public RecipeType<?> getType() {
+    public RecipeType<PlaneWorkbenchRecipe> getType() {
         return SimplePlanesRecipes.PLANE_WORKBENCH_RECIPE_TYPE.get();
     }
 
+    // crafted by the workbench menu, never by the vanilla crafting machinery
     @Override
-    public boolean matches(RecipeInput p_77569_1_, Level p_77569_2_) {
+    public boolean matches(RecipeInput input, Level level) {
         return false;
     }
 
     @Override
-    public ItemStack assemble(RecipeInput container, HolderLookup.Provider provider) {
+    public ItemStack assemble(RecipeInput input) {
         return ItemStack.EMPTY;
     }
 
     @Override
-    public boolean canCraftInDimensions(int p_194133_1_, int p_194133_2_) {
+    public boolean showNotification() {
         return false;
     }
 
     @Override
-    public ItemStack getResultItem(HolderLookup.Provider provider) {
-        return ItemStack.EMPTY;
+    public String group() {
+        return "";
+    }
+
+    @Override
+    public PlacementInfo placementInfo() {
+        return PlacementInfo.NOT_PLACEABLE;
+    }
+
+    @Override
+    public RecipeBookCategory recipeBookCategory() {
+        return RecipeBookCategories.CRAFTING_MISC;
+    }
+
+    public ItemStack resultStack() {
+        return result.create();
     }
 }

@@ -196,7 +196,7 @@ public class PlanesModelLayers {
     @SubscribeEvent
     public static void bakeModelLayers(EntityRenderersEvent.AddLayers event) {
         EntityModelSet entityModelSet = event.getEntityModels();
-        UpgradesModels.SHULKER_FOLDING = new ShulkerModel<>(entityModelSet.bakeLayer(ModelLayers.SHULKER));
+        UpgradesModels.SHULKER_FOLDING = new ShulkerModel(entityModelSet.bakeLayer(ModelLayers.SHULKER));
 
         UpgradesModels.MODEL_ENTRIES.put(SimplePlanesUpgrades.FURNACE_ENGINE.get(), new UpgradesModels.ModelEntry(
                 new FurnaceEngineModel(entityModelSet.bakeLayer(FURNACE_ENGINE)), SimplePlanesMod.texture("furnace_engine.png"),

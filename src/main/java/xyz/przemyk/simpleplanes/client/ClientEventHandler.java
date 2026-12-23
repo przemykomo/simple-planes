@@ -38,34 +38,21 @@ public class ClientEventHandler {
     public static KeyMapping yawLeft;
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
-    public static void onRenderPre(RenderLivingEvent.Pre<LivingEntity, ?> event) {
-        LivingEntity livingEntity = event.getEntity();
-        Entity entity = livingEntity.getRootVehicle();
-        if (entity instanceof PlaneEntity planeEntity) {
+    public static void onRenderPre(RenderLivingEvent.Pre<?, ?, ?> event) {
+        PassengerTilt tilt = event.getRenderState().getRenderData(PassengerTilt.KEY);
+        if (tilt != null) {
             PoseStack matrixStack = event.getPoseStack();
             matrixStack.pushPose();
-
             matrixStack.translate(0, 0.375, 0);
-            Quaternionf quaternion = MathUtil.lerpQ(event.getPartialTick(), planeEntity.getQ_Prev(), planeEntity.getQ_Client());
-            quaternion.set(quaternion.x(), -quaternion.y(), -quaternion.z(), quaternion.w());
-            matrixStack.mulPose(quaternion);
-            float rotationYaw = MathUtil.lerpAngle(event.getPartialTick(), entity.yRotO, entity.getYRot());
-
-            matrixStack.mulPose(Axis.YP.rotationDegrees(rotationYaw));
+            matrixStack.rotate(tilt.lean());
+            matrixStack.rotate(Axis.YP.rotationDegrees(tilt.planeYaw()));
             matrixStack.translate(0, -0.375, 0);
-
-            if (MathUtil.degreesDifferenceAbs(planeEntity.rotationRoll, 0) > 90) { //TODO: Do I actually need this?
-                livingEntity.yHeadRot = planeEntity.getYRot() * 2 - livingEntity.yHeadRot;
-            }
-            if (MathUtil.degreesDifferenceAbs(planeEntity.prevRotationRoll, 0) > 90) {
-                livingEntity.yHeadRotO = planeEntity.yRotO * 2 - livingEntity.yHeadRotO;
-            }
         }
     }
 
     @SuppressWarnings("rawtypes")
     @SubscribeEvent(priority = EventPriority.LOWEST)
-    public static void onRenderPost(RenderLivingEvent.Post event) {
+    public static void onRenderPost(RenderLivingEvent.Post<?, ?, ?> event) {
         LivingEntity livingEntity = event.getEntity();
         Entity entity = livingEntity.getRootVehicle();
         if (entity instanceof PlaneEntity planeEntity) {
@@ -96,7 +83,7 @@ public class ClientEventHandler {
                     planeEntity.applyYawToEntity(player);
                 }
 
-                if (mc.screen == null && mc.getOverlay() == null && openPlaneInventoryKey.consumeClick()) {
+                if (mc.gui.screen() == null && mc.gui.overlay() == null && openPlaneInventoryKey.consumeClick()) {
                     net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new OpenPlaneInventoryPacket());
                 } else if (dropPayloadKey.consumeClick()) {
                     planeEntity.dropPayload();
@@ -145,7 +132,7 @@ public class ClientEventHandler {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onCameraSetup(ViewportEvent.ComputeCameraAngles event) {
         Camera camera = event.getCamera();
-        Entity player = camera.getEntity();
+        Entity player = camera.entity();
         if (player.getVehicle() instanceof PlaneEntity planeEntity) {
             if (!camera.isDetached()) {
                 double partialTicks = event.getPartialTick();
@@ -170,7 +157,7 @@ public class ClientEventHandler {
 
     @SubscribeEvent
     public static void onCalculateDetachedCameraDistance(CalculateDetachedCameraDistanceEvent event) {
-        if (event.getCamera().getEntity().getVehicle() instanceof PlaneEntity planeEntity) {
+        if (event.getCamera().entity().getVehicle() instanceof PlaneEntity planeEntity) {
             event.setDistance((float) (4.0 * planeEntity.getCameraDistanceMultiplayer()));
         }
     }

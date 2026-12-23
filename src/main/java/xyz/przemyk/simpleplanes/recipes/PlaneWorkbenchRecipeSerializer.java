@@ -5,18 +5,18 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 
-public class PlaneWorkbenchRecipeSerializer implements RecipeSerializer<PlaneWorkbenchRecipe> {
+public class PlaneWorkbenchRecipeSerializer {
 
     public static final MapCodec<PlaneWorkbenchRecipe> CODEC = RecordCodecBuilder.mapCodec(
         kind -> kind.group(
                 Ingredient.CODEC.fieldOf("ingredient").forGetter(PlaneWorkbenchRecipe::ingredient),
                 Codec.INT.fieldOf("ingredient_amount").forGetter(PlaneWorkbenchRecipe::ingredientAmount),
                 Codec.INT.fieldOf("material_amount").forGetter(PlaneWorkbenchRecipe::materialAmount),
-                ItemStack.STRICT_CODEC.fieldOf("result").forGetter(recipe -> recipe.getResultItem(null))
+                ItemStackTemplate.CODEC.fieldOf("result").forGetter(PlaneWorkbenchRecipe::result)
             ).apply(kind, PlaneWorkbenchRecipe::new)
     );
 
@@ -28,7 +28,7 @@ public class PlaneWorkbenchRecipeSerializer implements RecipeSerializer<PlaneWor
         Ingredient ingredient = Ingredient.CONTENTS_STREAM_CODEC.decode(buffer);
         int ingredientAmount = buffer.readVarInt();
         int materialAmount = buffer.readVarInt();
-        ItemStack result = ItemStack.STREAM_CODEC.decode(buffer);
+        ItemStackTemplate result = ItemStackTemplate.STREAM_CODEC.decode(buffer);
         return new PlaneWorkbenchRecipe(ingredient, ingredientAmount, materialAmount, result);
     }
 
@@ -36,16 +36,6 @@ public class PlaneWorkbenchRecipeSerializer implements RecipeSerializer<PlaneWor
         Ingredient.CONTENTS_STREAM_CODEC.encode(buffer, recipe.ingredient());
         buffer.writeVarInt(recipe.ingredientAmount());
         buffer.writeVarInt(recipe.materialAmount());
-        ItemStack.STREAM_CODEC.encode(buffer, recipe.result());
-    }
-
-    @Override
-    public MapCodec<PlaneWorkbenchRecipe> codec() {
-        return CODEC;
-    }
-
-    @Override
-    public StreamCodec<RegistryFriendlyByteBuf, PlaneWorkbenchRecipe> streamCodec() {
-        return STREAM_CODEC;
+        ItemStackTemplate.STREAM_CODEC.encode(buffer, recipe.result());
     }
 }
