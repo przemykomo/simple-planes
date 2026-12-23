@@ -1,13 +1,13 @@
 package xyz.przemyk.simpleplanes.compat.ironchest;
 
+import xyz.przemyk.simpleplanes.container.slots.HandlerSlot;
+import xyz.przemyk.simpleplanes.container.InventoryHandler;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Items;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.SlotItemHandler;
 import xyz.przemyk.simpleplanes.SimplePlanesMod;
 import xyz.przemyk.simpleplanes.setup.SimplePlanesUpgrades;
 
@@ -74,14 +74,14 @@ public class IronChestsCompat {
         };
     }
 
-    public static void addSlots(String chestType, IItemHandler itemHandler, int rowCount, Inventory playerInventory, Consumer<Slot> addSlotFunction) {
+    public static void addSlots(String chestType, InventoryHandler itemHandler, int rowCount, Inventory playerInventory, Consumer<Slot> addSlotFunction) {
         if (chestType.equals(DIRT_CHEST_NAME)) {
             addSlotFunction.accept(new DirtChestSlot(itemHandler, 0, 84, 44));
         } else {
             int rowLength = getRowLength(chestType);
             for (int row = 0; row < rowCount; ++row) {
                 for (int column = 0; column < rowLength; ++column) {
-                    addSlotFunction.accept(new SlotItemHandler(itemHandler, column + row * rowLength, 12 + column * 18, 18 + row * 18));
+                    addSlotFunction.accept(new HandlerSlot(itemHandler, column + row * rowLength, 12 + column * 18, 18 + row * 18));
                 }
             }
         }

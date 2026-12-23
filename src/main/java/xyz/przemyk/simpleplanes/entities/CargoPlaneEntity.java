@@ -243,11 +243,11 @@ public class CargoPlaneEntity extends PlaneEntity {
             largeUpgrades.clear();
             for (int i = 0; i < listTag.size(); i++) {
                 CompoundTag compoundTag = listTag.getCompound(i);
-                UpgradeType upgradeType = SimplePlanesRegistries.UPGRADE_TYPE.get(Identifier.parse(compoundTag.getString("id")));
+                UpgradeType upgradeType = SimplePlanesRegistries.UPGRADE_TYPE.get(Identifier.parse(compoundTag.getStringOr("id", "")));
                 if (upgradeType != null) {
                     Upgrade upgrade = upgradeType.instanceSupplier.apply(this);
                     if (upgrade instanceof LargeUpgrade largeUpgrade) {
-                        largeUpgrade.deserializeNBT(compoundTag.getCompound("nbt"));
+                        largeUpgrade.deserializeNBT(compoundTag.getCompoundOrEmpty("nbt"));
                         largeUpgrades.add(largeUpgrade);
                     }
                 }

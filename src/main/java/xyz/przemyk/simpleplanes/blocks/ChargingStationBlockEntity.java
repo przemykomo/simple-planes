@@ -1,5 +1,7 @@
 package xyz.przemyk.simpleplanes.blocks;
 
+import net.neoforged.neoforge.transfer.energy.EnergyHandler;
+import net.neoforged.neoforge.transfer.energy.EnergyHandlerUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -9,7 +11,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.energy.IEnergyStorage;
 import xyz.przemyk.simpleplanes.misc.EnergyStorageWithSet;
 import xyz.przemyk.simpleplanes.setup.SimplePlanesBlocks;
 
@@ -23,9 +24,9 @@ public class ChargingStationBlockEntity extends BlockEntity {
 
     public static void tick(ChargingStationBlockEntity blockEntity) {
         for (Entity entity : blockEntity.level.getEntities(null, new AABB(blockEntity.worldPosition.above()))) {
-            IEnergyStorage entityEnergy = entity.getCapability(Capabilities.EnergyStorage.ENTITY, Direction.DOWN);
+            EnergyHandler entityEnergy = entity.getCapability(Capabilities.Energy.ENTITY, Direction.DOWN);
             if (entityEnergy != null){
-                blockEntity.energyStorage.extractEnergy(entityEnergy.receiveEnergy(blockEntity.energyStorage.extractEnergy(1000, true), false), false);
+                EnergyHandlerUtil.move(blockEntity.energyStorage, entityEnergy, 1000, null);
             }
         }
     }
@@ -39,6 +40,6 @@ public class ChargingStationBlockEntity extends BlockEntity {
     @Override
     protected void loadAdditional(CompoundTag pTag, HolderLookup.Provider pRegistries) {
         super.loadAdditional(pTag, pRegistries);
-        energyStorage.setEnergy(pTag.getInt("energy"));
+        energyStorage.setEnergy(pTag.getIntOr("energy", 0));
     }
 }

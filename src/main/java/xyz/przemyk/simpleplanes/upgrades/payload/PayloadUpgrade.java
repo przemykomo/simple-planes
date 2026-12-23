@@ -86,10 +86,10 @@ public class PayloadUpgrade extends LargeUpgrade {
 
     @Override
     public void deserializeNBT(CompoundTag nbt) {
-        Item item = BuiltInRegistries.ITEM.get(Identifier.parse(nbt.getString("item")));
-        Block renderBlock = BuiltInRegistries.BLOCK.get(Identifier.parse(nbt.getString("block")));
-        EntityType<?> dropSpawnEntity = BuiltInRegistries.ENTITY_TYPE.get(Identifier.parse(nbt.getString("entity")));
-        payloadEntry = new PayloadEntry(item, renderBlock, dropSpawnEntity, nbt.getCompound("entityTag"));
+        Item item = BuiltInRegistries.ITEM.get(Identifier.parse(nbt.getStringOr("item", "")));
+        Block renderBlock = BuiltInRegistries.BLOCK.get(Identifier.parse(nbt.getStringOr("block", "")));
+        EntityType<?> dropSpawnEntity = BuiltInRegistries.ENTITY_TYPE.get(Identifier.parse(nbt.getStringOr("entity", "")));
+        payloadEntry = new PayloadEntry(item, renderBlock, dropSpawnEntity, nbt.getCompoundOrEmpty("entityTag"));
     }
 
     @Override

@@ -1,19 +1,18 @@
 package xyz.przemyk.simpleplanes.container.slots;
 
+import xyz.przemyk.simpleplanes.container.InventoryHandler;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.SlotItemHandler;
 import org.jetbrains.annotations.NotNull;
 import xyz.przemyk.simpleplanes.container.ModifyUpgradesContainer;
 import xyz.przemyk.simpleplanes.datapack.PlanePayloadReloadListener;
 import xyz.przemyk.simpleplanes.entities.LargePlaneEntity;
 import xyz.przemyk.simpleplanes.setup.SimplePlanesUpgrades;
 
-public class PlaneUpgradeSlot extends SlotItemHandler {
+public class PlaneUpgradeSlot extends HandlerSlot {
 
     private final ModifyUpgradesContainer gui;
 
-    public PlaneUpgradeSlot(IItemHandler itemHandler, int index, int xPosition, int yPosition, ModifyUpgradesContainer gui) {
+    public PlaneUpgradeSlot(InventoryHandler itemHandler, int index, int xPosition, int yPosition, ModifyUpgradesContainer gui) {
         super(itemHandler, index, xPosition, yPosition);
         this.gui = gui;
     }

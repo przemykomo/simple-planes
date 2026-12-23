@@ -73,7 +73,7 @@ public class ElectricEngineUpgrade extends EngineUpgrade {
 
     @Override
     public void deserializeNBT(CompoundTag nbt) {
-        int energy = nbt.getInt("energy");
+        int energy = nbt.getIntOr("energy", 0);
         energyStorage.setEnergy(Math.min(energy, CAPACITY));
     }
 
@@ -90,7 +90,7 @@ public class ElectricEngineUpgrade extends EngineUpgrade {
     @SuppressWarnings("unchecked")
     @Override
     public <T> T getCap(BaseCapability<T, ?> cap) {
-        if (cap == Capabilities.EnergyStorage.ENTITY) {
+        if (cap == Capabilities.Energy.ENTITY) {
             return (T) energyStorage;
         }
 

@@ -7,8 +7,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import xyz.przemyk.simpleplanes.container.InventoryHandler;
 import xyz.przemyk.simpleplanes.compat.ironchest.IronChestsCompat;
 import xyz.przemyk.simpleplanes.entities.CargoPlaneEntity;
 import xyz.przemyk.simpleplanes.entities.LargePlaneEntity;
@@ -26,10 +25,10 @@ public class StorageContainer extends AbstractContainerMenu implements Cycleable
     }
 
     private StorageContainer(int id, Inventory playerInventory, String chestType, int cycleableContainerID) {
-        this(id, playerInventory, new ItemStackHandler(IronChestsCompat.getSize(chestType)), chestType, cycleableContainerID);
+        this(id, playerInventory, new InventoryHandler(IronChestsCompat.getSize(chestType)), chestType, cycleableContainerID);
     }
 
-    public StorageContainer(int id, Inventory playerInventory, IItemHandler itemHandler, String chestType, int cycleableContainerID) {
+    public StorageContainer(int id, Inventory playerInventory, InventoryHandler itemHandler, String chestType, int cycleableContainerID) {
         super(SimplePlanesContainers.STORAGE.get(), id);
         rowCount = IronChestsCompat.getRowCount(chestType);
         IronChestsCompat.addSlots(chestType, itemHandler, rowCount, playerInventory, this::addSlot);

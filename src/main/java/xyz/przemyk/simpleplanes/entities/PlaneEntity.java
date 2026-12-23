@@ -839,11 +839,11 @@ public class PlaneEntity extends Entity implements IEntityWithComplexSpawn {
     @Override
     public void readAdditionalSaveData(CompoundTag compound) {
         if (compound.contains("max_speed")) {
-            entityData.set(MAX_SPEED, compound.getFloat("max_speed"));
+            entityData.set(MAX_SPEED, compound.getFloatOr("max_speed", 0));
         }
 
         if (compound.contains("max_health")) {
-            int maxHealth = compound.getInt("max_health");
+            int maxHealth = compound.getIntOr("max_health", 0);
             if (maxHealth <= 0) {
                 maxHealth = 20;
             }
@@ -851,16 +851,16 @@ public class PlaneEntity extends Entity implements IEntityWithComplexSpawn {
         }
 
         if (compound.contains("health")) {
-            int health = compound.getInt("health");
+            int health = compound.getIntOr("health", 0);
             entityData.set(HEALTH, health);
         }
 
         if (compound.contains("material")) {
-            setMaterial(compound.getString("material"));
+            setMaterial(compound.getStringOr("material", ""));
         }
 
         if (compound.contains("upgrades")) {
-            CompoundTag upgradesNBT = compound.getCompound("upgrades");
+            CompoundTag upgradesNBT = compound.getCompoundOrEmpty("upgrades");
             deserializeUpgrades(upgradesNBT);
         }
 
@@ -873,7 +873,7 @@ public class PlaneEntity extends Entity implements IEntityWithComplexSpawn {
             UpgradeType upgradeType = SimplePlanesRegistries.UPGRADE_TYPE.get(resourceLocation);
             if (upgradeType != null) {
                 Upgrade upgrade = upgradeType.instanceSupplier.apply(this);
-                upgrade.deserializeNBT(upgradesNBT.getCompound(key));
+                upgrade.deserializeNBT(upgradesNBT.getCompoundOrEmpty(key));
                 upgrades.put(resourceLocation, upgrade);
                 if (upgradeType.isEngine) {
                     engineUpgrade = (EngineUpgrade) upgrade;

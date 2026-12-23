@@ -1,5 +1,6 @@
 package xyz.przemyk.simpleplanes.upgrades.shooter;
 
+import xyz.przemyk.simpleplanes.container.slots.HandlerSlot;
 import net.minecraft.util.Util;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.BlockPos;
@@ -23,8 +24,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.BaseCapability;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.items.ItemStackHandler;
-import net.neoforged.neoforge.items.SlotItemHandler;
+import xyz.przemyk.simpleplanes.container.InventoryHandler;
 import org.joml.Vector3f;
 import xyz.przemyk.simpleplanes.client.gui.PlaneInventoryScreen;
 import xyz.przemyk.simpleplanes.entities.PlaneEntity;
@@ -36,7 +36,7 @@ import java.util.function.Function;
 
 public class ShooterUpgrade extends Upgrade {
 
-    public final ItemStackHandler itemStackHandler = new ItemStackHandler();
+    public final InventoryHandler itemStackHandler = new InventoryHandler();
 
     public ShooterUpgrade(PlaneEntity planeEntity) {
         super(SimplePlanesUpgrades.SHOOTER.get(), planeEntity);
@@ -114,7 +114,7 @@ public class ShooterUpgrade extends Upgrade {
 
     @Override
     public void deserializeNBT(CompoundTag compoundTag) {
-        itemStackHandler.deserializeNBT(planeEntity.registryAccess(), compoundTag.getCompound("item"));
+        itemStackHandler.deserializeNBT(planeEntity.registryAccess(), compoundTag.getCompoundOrEmpty("item"));
     }
 
     @Override
@@ -130,7 +130,7 @@ public class ShooterUpgrade extends Upgrade {
     @SuppressWarnings("unchecked")
     @Override
     public <T> T getCap(BaseCapability<T, ?> cap) {
-        if (cap == Capabilities.ItemHandler.ENTITY) {
+        if (cap == Capabilities.Item.ENTITY) {
             return (T) itemStackHandler;
         }
 
@@ -149,7 +149,7 @@ public class ShooterUpgrade extends Upgrade {
 
     @Override
     public void addContainerData(Function<Slot, Slot> addSlot, Function<DataSlot, DataSlot> addDataSlot) {
-        addSlot.apply(new SlotItemHandler(itemStackHandler, 0, 134, 62));
+        addSlot.apply(new HandlerSlot(itemStackHandler, 0, 134, 62));
     }
 
     @Override

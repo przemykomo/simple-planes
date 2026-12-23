@@ -1,6 +1,7 @@
 //package xyz.przemyk.simpleplanes.compat;
 //
-//import com.mrcrayfish.guns.Config;
+//import xyz.przemyk.simpleplanes.container.InventoryHandler;
+import com.mrcrayfish.guns.Config;
 //import com.mrcrayfish.guns.common.Gun;
 //import com.mrcrayfish.guns.common.ProjectileManager;
 //import com.mrcrayfish.guns.entity.ProjectileEntity;
@@ -22,7 +23,7 @@
 //import net.minecraft.world.phys.HitResult;
 //import net.minecraft.world.phys.Vec3;
 //import net.minecraftforge.eventbus.api.SubscribeEvent;
-//import net.minecraftforge.items.ItemStackHandler;
+//import net.minecraftforge.items.InventoryHandler;
 //import net.minecraftforge.network.PacketDistributor;
 //import net.minecraftforge.registries.ForgeRegistries;
 //import xyz.przemyk.simpleplanes.entities.PlaneEntity;
@@ -47,7 +48,7 @@
 //    public static final ItemStack grenadeLauncherDummy = ModItems.GRENADE_LAUNCHER.get().getDefaultInstance();
 //    public static final ItemStack bazookaDummy = ModItems.BAZOOKA.get().getDefaultInstance();
 //
-//    public static void shooterBehaviour(Item ammoItem, ItemStackHandler itemStackHandler, Level level, Player player, Vec3 motion, double x, double y, double z) {
+//    public static void shooterBehaviour(Item ammoItem, InventoryHandler itemStackHandler, Level level, Player player, Vec3 motion, double x, double y, double z) {
 //        if (ammoItem instanceof IAmmo) {
 //            ItemStack gunDummy;
 //            if (ModItems.BASIC_BULLET.get() == ammoItem) {

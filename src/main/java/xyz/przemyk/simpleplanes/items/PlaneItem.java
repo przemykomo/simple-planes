@@ -44,18 +44,18 @@ public class PlaneItem extends Item {
 
         if (entityTag != null) {
             if (entityTag.contains("material")) {
-                Block block = BuiltInRegistries.BLOCK.get(Identifier.parse(entityTag.getString("material")));
+                Block block = BuiltInRegistries.BLOCK.get(Identifier.parse(entityTag.getStringOr("material", "")));
                 if (block != null) {
                     pTooltipComponents.add(Component.translatable(SimplePlanesMod.MODID + ".material").append(block.getName()));
                 }
             }
             if (entityTag.contains("upgrades")) {
-                CompoundTag upgradesNBT = entityTag.getCompound("upgrades");
+                CompoundTag upgradesNBT = entityTag.getCompoundOrEmpty("upgrades");
                 for (String key : upgradesNBT.getAllKeys()) {
-                    CompoundTag upgradeNbt = upgradesNBT.getCompound(key);
+                    CompoundTag upgradeNbt = upgradesNBT.getCompoundOrEmpty(key);
                     Identifier resourceLocation = Identifier.parse(key);
                     if (upgradeNbt.contains("desc")) {
-                        pTooltipComponents.add(Component.literal(upgradeNbt.getString("desc")));
+                        pTooltipComponents.add(Component.literal(upgradeNbt.getStringOr("desc", "")));
                     } else {
                         pTooltipComponents.add(Component.translatable("name." + resourceLocation.toString().replace(":", ".")));
                     }

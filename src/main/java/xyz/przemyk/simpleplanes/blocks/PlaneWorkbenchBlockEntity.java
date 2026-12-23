@@ -6,12 +6,12 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import xyz.przemyk.simpleplanes.container.InventoryHandler;
 import xyz.przemyk.simpleplanes.setup.SimplePlanesBlocks;
 
 public class PlaneWorkbenchBlockEntity extends BlockEntity {
 
-    public final ItemStackHandler itemStackHandler = new ItemStackHandler(2);
+    public final InventoryHandler itemStackHandler = new InventoryHandler(2);
     public final DataSlot selectedRecipe = DataSlot.standalone();
 
     public PlaneWorkbenchBlockEntity(BlockPos blockPos, BlockState blockState) {
@@ -28,7 +28,7 @@ public class PlaneWorkbenchBlockEntity extends BlockEntity {
     @Override
     protected void loadAdditional(CompoundTag pTag, HolderLookup.Provider pRegistries) {
         super.loadAdditional(pTag, pRegistries);
-        itemStackHandler.deserializeNBT(pRegistries, pTag.getCompound("input"));
-        selectedRecipe.set(pTag.getInt("selected_recipe"));
+        itemStackHandler.deserializeNBT(pRegistries, pTag.getCompoundOrEmpty("input"));
+        selectedRecipe.set(pTag.getIntOr("selected_recipe", 0));
     }
 }

@@ -84,13 +84,13 @@ public class SimplePlanesMod {
 
     private void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(
-                Capabilities.EnergyStorage.BLOCK,
+                Capabilities.Energy.BLOCK,
                 SimplePlanesBlocks.CHARGING_STATION_TILE.get(),
                 (blockEntity, side) -> blockEntity.energyStorage
         );
 
         event.registerBlockEntity(
-                Capabilities.ItemHandler.BLOCK,
+                Capabilities.Item.BLOCK,
                 SimplePlanesBlocks.PLANE_WORKBENCH_TILE.get(),
                 (blockEntity, side) -> blockEntity.itemStackHandler
         );
@@ -105,14 +105,14 @@ public class SimplePlanesMod {
             RegisterCapabilitiesEvent event,
             EntityType<T> type
     ) {
-        event.registerEntity(Capabilities.ItemHandler.ENTITY, type,
-                (entity, ctx) -> entity.getCap(Capabilities.ItemHandler.ENTITY)
+        event.registerEntity(Capabilities.Item.ENTITY, type,
+                (entity, ctx) -> entity.getCap(Capabilities.Item.ENTITY)
         );
-        event.registerEntity(Capabilities.FluidHandler.ENTITY, type,
-                (entity, ctx) -> entity.getCap(Capabilities.FluidHandler.ENTITY)
+        event.registerEntity(Capabilities.Fluid.ENTITY, type,
+                (entity, ctx) -> entity.getCap(Capabilities.Fluid.ENTITY)
         );
-        event.registerEntity(Capabilities.EnergyStorage.ENTITY, type,
-                (entity, ctx) -> entity.getCap(Capabilities.EnergyStorage.ENTITY)
+        event.registerEntity(Capabilities.Energy.ENTITY, type,
+                (entity, ctx) -> entity.getCap(Capabilities.Energy.ENTITY)
         );
     }
 }

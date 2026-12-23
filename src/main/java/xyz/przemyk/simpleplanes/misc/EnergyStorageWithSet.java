@@ -1,8 +1,9 @@
 package xyz.przemyk.simpleplanes.misc;
 
-import net.neoforged.neoforge.energy.EnergyStorage;
+import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 
-public class EnergyStorageWithSet extends EnergyStorage {
+public class EnergyStorageWithSet extends SimpleEnergyHandler {
     private Runnable onChange;
 
     public EnergyStorageWithSet(int capacity) {
@@ -13,26 +14,36 @@ public class EnergyStorageWithSet extends EnergyStorage {
         this.onChange = onChange;
     }
 
-    @Override
     public int receiveEnergy(int maxReceive, boolean simulate) {
-        int received = super.receiveEnergy(maxReceive, simulate);
-        if (received > 0 && !simulate && onChange != null) {
-            onChange.run();
+        try (Transaction transaction = Transaction.openRoot()) {
+            int received = insert(maxReceive, transaction);
+            if (!simulate) {
+                transaction.commit();
+            }
+            return received;
         }
-        return received;
     }
 
-    @Override
     public int extractEnergy(int maxExtract, boolean simulate) {
-        int extracted = super.extractEnergy(maxExtract, simulate);
-        if (extracted > 0 && !simulate && onChange != null) {
-            onChange.run();
+        try (Transaction transaction = Transaction.openRoot()) {
+            int extracted = extract(maxExtract, transaction);
+            if (!simulate) {
+                transaction.commit();
+            }
+            return extracted;
         }
-        return extracted;
+    }
+
+    public int getEnergyStored() {
+        return getAmountAsInt();
     }
 
     public void setEnergy(int energy) {
-        this.energy = Math.min(energy, capacity);
+        set(Math.max(0, Math.min(energy, getCapacityAsInt())));
+    }
+
+    @Override
+    protected void onEnergyChanged(int previousAmount) {
         if (onChange != null) {
             onChange.run();
         }

@@ -95,6 +95,6 @@ public class ArmorUpgrade extends Upgrade {
 
     @Override
     public void deserializeNBT(CompoundTag nbt) {
-        protectionLevel = nbt.getByte("protection");
+        protectionLevel = nbt.getByteOr("protection", (byte) 0);
     }
 }

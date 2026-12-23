@@ -27,7 +27,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.BaseCapability;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.model.data.ModelData;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import xyz.przemyk.simpleplanes.container.InventoryHandler;
 import xyz.przemyk.simpleplanes.SimplePlanesMod;
 import xyz.przemyk.simpleplanes.compat.ironchest.IronChestsCompat;
 import xyz.przemyk.simpleplanes.container.StorageContainer;
@@ -40,7 +40,7 @@ public class ChestUpgrade extends LargeUpgrade {
 
     private static final StreamCodec<RegistryFriendlyByteBuf, Holder<Item>> ITEM_STREAM_CODEC = ByteBufCodecs.holderRegistry(Registries.ITEM);
 
-    public final ItemStackHandler itemStackHandler = new ItemStackHandler(27);
+    public final InventoryHandler itemStackHandler = new InventoryHandler(27);
     public Item chestType = Items.CHEST;
 
     public ChestUpgrade(PlaneEntity planeEntity) {
@@ -57,7 +57,7 @@ public class ChestUpgrade extends LargeUpgrade {
     @Override
     public void deserializeNBT(CompoundTag nbt) {
         itemStackHandler.deserializeNBT(planeEntity.registryAccess(), nbt);
-        Item item = BuiltInRegistries.ITEM.get(Identifier.parse(nbt.getString("ChestType")));
+        Item item = BuiltInRegistries.ITEM.get(Identifier.parse(nbt.getStringOr("ChestType", "")));
         chestType = item == null ? Items.CHEST : item;
     }
 
@@ -109,7 +109,7 @@ public class ChestUpgrade extends LargeUpgrade {
     @SuppressWarnings("unchecked")
     @Override
     public <T> T getCap(BaseCapability<T, ?> cap) {
-        if (cap == Capabilities.ItemHandler.ENTITY) {
+        if (cap == Capabilities.Item.ENTITY) {
             return (T) itemStackHandler;
         }
         return super.getCap(cap);

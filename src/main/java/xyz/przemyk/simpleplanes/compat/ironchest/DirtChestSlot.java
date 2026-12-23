@@ -1,15 +1,15 @@
 package xyz.przemyk.simpleplanes.compat.ironchest;
 
+import xyz.przemyk.simpleplanes.container.slots.HandlerSlot;
+import xyz.przemyk.simpleplanes.container.InventoryHandler;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.SlotItemHandler;
 
 import javax.annotation.Nonnull;
 
-public class DirtChestSlot extends SlotItemHandler {
+public class DirtChestSlot extends HandlerSlot {
 
-    public DirtChestSlot(IItemHandler itemHandler, int index, int xPosition, int yPosition) {
+    public DirtChestSlot(InventoryHandler itemHandler, int index, int xPosition, int yPosition) {
         super(itemHandler, index, xPosition, yPosition);
     }
 

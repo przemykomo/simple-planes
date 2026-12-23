@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import xyz.przemyk.simpleplanes.container.InventoryHandler;
 import xyz.przemyk.simpleplanes.setup.SimplePlanesEntities;
 import xyz.przemyk.simpleplanes.setup.SimplePlanesItems;
 
@@ -26,7 +26,7 @@ public class ParachuteEntity extends Entity {
     public static final EntityDataAccessor<Boolean> HAS_STORAGE_CRATE = SynchedEntityData.defineId(ParachuteEntity.class, EntityDataSerializers.BOOLEAN);
     public static final double MOTION_DECAY = 0.9;
 
-    private ItemStackHandler itemStackHandler;
+    private InventoryHandler itemStackHandler;
 
     public ParachuteEntity(Level level) {
         super(SimplePlanesEntities.PARACHUTE.get(), level);
@@ -36,7 +36,7 @@ public class ParachuteEntity extends Entity {
         super(entityType, level);
     }
 
-    public ParachuteEntity(Level level, ItemStackHandler itemStackHandler) {
+    public ParachuteEntity(Level level, InventoryHandler itemStackHandler) {
         super(SimplePlanesEntities.PARACHUTE.get(), level);
         entityData.set(HAS_STORAGE_CRATE, true);
         this.itemStackHandler = itemStackHandler;
@@ -121,10 +121,10 @@ public class ParachuteEntity extends Entity {
 
     @Override
     protected void readAdditionalSaveData(CompoundTag compoundTag) {
-        entityData.set(HAS_STORAGE_CRATE, compoundTag.getBoolean("has_storage_crate"));
+        entityData.set(HAS_STORAGE_CRATE, compoundTag.getBooleanOr("has_storage_crate", false));
         if (hasStorageCrate()) {
-            itemStackHandler = new ItemStackHandler();
-            itemStackHandler.deserializeNBT(level().registryAccess(), compoundTag.getCompound("items"));
+            itemStackHandler = new InventoryHandler();
+            itemStackHandler.deserializeNBT(level().registryAccess(), compoundTag.getCompoundOrEmpty("items"));
         }
     }
 

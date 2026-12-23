@@ -10,7 +10,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import xyz.przemyk.simpleplanes.container.InventoryHandler;
 import org.jetbrains.annotations.NotNull;
 import xyz.przemyk.simpleplanes.container.slots.PlaneCargoSlot;
 import xyz.przemyk.simpleplanes.container.slots.PlaneUpgradeSlot;
@@ -265,7 +265,7 @@ public class ModifyUpgradesContainer extends AbstractContainerMenu {
         return planeEntity != null && planeEntity.isAlive();
     }
 
-    private class MyItemStackHandler extends ItemStackHandler {
+    private class MyItemStackHandler extends InventoryHandler {
 
         public MyItemStackHandler() {
             super(14);

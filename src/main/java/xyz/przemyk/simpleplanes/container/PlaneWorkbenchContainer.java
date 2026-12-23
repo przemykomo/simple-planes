@@ -1,5 +1,6 @@
 package xyz.przemyk.simpleplanes.container;
 
+import xyz.przemyk.simpleplanes.container.slots.HandlerSlot;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.tags.TagKey;
@@ -16,8 +17,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.resources.Identifier;
-import net.neoforged.neoforge.items.ItemStackHandler;
-import net.neoforged.neoforge.items.SlotItemHandler;
+import xyz.przemyk.simpleplanes.container.InventoryHandler;
 import xyz.przemyk.simpleplanes.SimplePlanesMod;
 import xyz.przemyk.simpleplanes.network.CycleItemsPacket;
 import xyz.przemyk.simpleplanes.recipes.PlaneWorkbenchRecipe;
@@ -33,8 +33,8 @@ public class PlaneWorkbenchContainer extends AbstractContainerMenu {
     public static final Identifier PLANE_MATERIALS = Identifier.fromNamespaceAndPath(SimplePlanesMod.MODID, "plane_materials");
     public static final TagKey<Block> PLANE_MATERIALS_TAG = BlockTags.create(PLANE_MATERIALS);
 
-    private final ItemStackHandler itemHandler;
-    private final ItemStackHandler resultItemHandler = new ItemStackHandler();
+    private final InventoryHandler itemHandler;
+    private final InventoryHandler resultItemHandler = new InventoryHandler();
     private final ContainerLevelAccess usabilityTest;
     private final Player player;
     private final DataSlot selectedRecipe;
@@ -43,10 +43,10 @@ public class PlaneWorkbenchContainer extends AbstractContainerMenu {
     private final List<RecipeHolder<PlaneWorkbenchRecipe>> recipeList;
 
     public PlaneWorkbenchContainer(int id, Inventory playerInventory) {
-        this(id, playerInventory, BlockPos.ZERO, new ItemStackHandler(2), DataSlot.standalone());
+        this(id, playerInventory, BlockPos.ZERO, new InventoryHandler(2), DataSlot.standalone());
     }
 
-    public PlaneWorkbenchContainer(int id, Inventory playerInventory, BlockPos blockPos, ItemStackHandler itemHandler, DataSlot selectedRecipe) {
+    public PlaneWorkbenchContainer(int id, Inventory playerInventory, BlockPos blockPos, InventoryHandler itemHandler, DataSlot selectedRecipe) {
         super(SimplePlanesContainers.PLANE_WORKBENCH.get(), id);
         this.player = playerInventory.player;
         this.itemHandler = itemHandler;
@@ -54,8 +54,8 @@ public class PlaneWorkbenchContainer extends AbstractContainerMenu {
         this.recipeList = player.level().getRecipeManager().getAllRecipesFor(SimplePlanesRecipes.PLANE_WORKBENCH_RECIPE_TYPE.get());
         this.selectedRecipe = selectedRecipe;
 
-        addSlot(new SlotItemHandler(itemHandler, 0, 28, 47));
-        addSlot(new SlotItemHandler(itemHandler, 1, 75, 47));
+        addSlot(new HandlerSlot(itemHandler, 0, 28, 47));
+        addSlot(new HandlerSlot(itemHandler, 1, 75, 47));
         addSlot(new PlaneCraftingResultSlot(player, this, resultItemHandler, 0, 134, 47));
 
         for (int i = 0; i < 3; ++i) {

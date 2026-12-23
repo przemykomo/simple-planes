@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.BaseCapability;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.model.data.ModelData;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import xyz.przemyk.simpleplanes.container.InventoryHandler;
 import xyz.przemyk.simpleplanes.SimplePlanesMod;
 import xyz.przemyk.simpleplanes.container.StorageContainer;
 import xyz.przemyk.simpleplanes.entities.ParachuteEntity;
@@ -32,7 +32,7 @@ import xyz.przemyk.simpleplanes.upgrades.LargeUpgrade;
 
 public class SupplyCrateUpgrade extends LargeUpgrade {
 
-    public final ItemStackHandler itemStackHandler = new ItemStackHandler(27);
+    public final InventoryHandler itemStackHandler = new InventoryHandler(27);
 
     public SupplyCrateUpgrade(PlaneEntity planeEntity) {
         super(SimplePlanesUpgrades.SUPPLY_CRATE.get(), planeEntity);
@@ -100,7 +100,7 @@ public class SupplyCrateUpgrade extends LargeUpgrade {
     @SuppressWarnings("unchecked")
     @Override
     public <T> T getCap(BaseCapability<T, ?> cap) {
-        if (cap == Capabilities.ItemHandler.ENTITY) {
+        if (cap == Capabilities.Item.ENTITY) {
             return (T) itemStackHandler;
         }
 

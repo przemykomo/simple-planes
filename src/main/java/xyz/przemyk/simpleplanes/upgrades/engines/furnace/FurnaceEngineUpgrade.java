@@ -12,7 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.neoforged.neoforge.capabilities.BaseCapability;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import xyz.przemyk.simpleplanes.container.InventoryHandler;
 import xyz.przemyk.simpleplanes.client.ModBusClientEventHandler;
 import xyz.przemyk.simpleplanes.client.gui.PlaneInventoryScreen;
 import xyz.przemyk.simpleplanes.container.slots.FuelSlot;
@@ -25,7 +25,7 @@ import java.util.function.Function;
 
 public class FurnaceEngineUpgrade extends EngineUpgrade {
 
-    public final ItemStackHandler itemStackHandler = new ItemStackHandler();
+    public final InventoryHandler itemStackHandler = new InventoryHandler();
     public int burnTime;
     public int burnTimeTotal;
 
@@ -70,9 +70,9 @@ public class FurnaceEngineUpgrade extends EngineUpgrade {
 
     @Override
     public void deserializeNBT(CompoundTag compound) {
-        itemStackHandler.deserializeNBT(planeEntity.registryAccess(), compound.getCompound("item"));
-        burnTime = compound.getInt("burnTime");
-        burnTimeTotal = compound.getInt("burnTimeTotal");
+        itemStackHandler.deserializeNBT(planeEntity.registryAccess(), compound.getCompoundOrEmpty("item"));
+        burnTime = compound.getIntOr("burnTime", 0);
+        burnTimeTotal = compound.getIntOr("burnTimeTotal", 0);
     }
 
     @Override
@@ -92,7 +92,7 @@ public class FurnaceEngineUpgrade extends EngineUpgrade {
     @SuppressWarnings("unchecked")
     @Override
     public <T> T getCap(BaseCapability<T, ?> cap) {
-        if (cap == Capabilities.ItemHandler.ENTITY) {
+        if (cap == Capabilities.Item.ENTITY) {
             return (T) itemStackHandler;
         }
 
