@@ -1,6 +1,7 @@
 {
     "replace": false,
     "values": [
-        "#minecraft:non_flammable_wood"
+        "minecraft:crimson_planks",
+    "minecraft:warped_planks"
     ]
 }
