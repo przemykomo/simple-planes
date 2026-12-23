@@ -43,7 +43,7 @@ public class PlaneItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack pStack, TooltipContext pContext, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag pTooltipFlag) {
-        CompoundTag entityTag = pStack.get(SimplePlanesComponents.ENTITY_TAG);
+        CompoundTag entityTag = configuration(pStack);
 
         if (entityTag != null) {
             if (entityTag.contains("material")) {
@@ -97,7 +97,7 @@ public class PlaneItem extends Item {
                 if (name != null) {
                     planeEntity.setCustomName(name);
                 }
-                CompoundTag entityTag = itemstack.get(SimplePlanesComponents.ENTITY_TAG);
+                CompoundTag entityTag = configuration(itemstack);
                 if (entityTag != null) {
                     planeEntity.readPlane(entityTag);
                 }
@@ -117,5 +117,15 @@ public class PlaneItem extends Item {
                 return InteractionResult.PASS;
             }
         }
+    }
+
+    /** How the stored plane is configured; a plane kept from before item components has it in entity_data. */
+    public static CompoundTag configuration(ItemStack stack) {
+        CompoundTag configuration = stack.get(SimplePlanesComponents.ENTITY_TAG);
+        if (configuration != null) {
+            return configuration;
+        }
+        var older = stack.get(DataComponents.ENTITY_DATA);
+        return older == null ? null : older.copyTagWithoutId();
     }
 }

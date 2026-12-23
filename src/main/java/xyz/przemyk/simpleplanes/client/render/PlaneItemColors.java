@@ -11,7 +11,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import org.jetbrains.annotations.Nullable;
-import xyz.przemyk.simpleplanes.setup.SimplePlanesComponents;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -30,7 +29,7 @@ public record PlaneItemColors() implements ItemTintSource {
 
     @Override
     public int calculate(ItemStack itemStack, @Nullable ClientLevel level, @Nullable LivingEntity owner) {
-        CompoundTag entityTag = itemStack.get(SimplePlanesComponents.ENTITY_TAG);
+        CompoundTag entityTag = xyz.przemyk.simpleplanes.items.PlaneItem.configuration(itemStack);
         if (entityTag == null || !entityTag.contains("material")) {
             return DEFAULT_COLOR;
         }
