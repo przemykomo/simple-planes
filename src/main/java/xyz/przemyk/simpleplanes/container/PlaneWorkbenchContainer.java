@@ -1,5 +1,6 @@
 package xyz.przemyk.simpleplanes.container;
 
+import xyz.przemyk.simpleplanes.recipes.WorkbenchRecipes;
 import xyz.przemyk.simpleplanes.container.slots.HandlerSlot;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -51,7 +52,7 @@ public class PlaneWorkbenchContainer extends AbstractContainerMenu {
         this.player = playerInventory.player;
         this.itemHandler = itemHandler;
         this.usabilityTest = ContainerLevelAccess.create(player.level(), blockPos);
-        this.recipeList = player.level().getRecipeManager().getAllRecipesFor(SimplePlanesRecipes.PLANE_WORKBENCH_RECIPE_TYPE.get());
+        this.recipeList = WorkbenchRecipes.all(player.level());
         this.selectedRecipe = selectedRecipe;
 
         addSlot(new HandlerSlot(itemHandler, 0, 28, 47));
@@ -141,7 +142,7 @@ public class PlaneWorkbenchContainer extends AbstractContainerMenu {
     }
 
     @Override
-    public void clicked(int slotId, int dragType, ClickType clickTypeIn, Player player) {
+    public void clicked(int slotId, int dragType, net.minecraft.world.inventory.ContainerInput clickTypeIn, Player player) {
         super.clicked(slotId, dragType, clickTypeIn, player);
         updateCraftingResult();
     }
@@ -155,7 +156,7 @@ public class PlaneWorkbenchContainer extends AbstractContainerMenu {
             originalItemStack = inputItemStack.copy();
 
             if (index == 2) { // test for result slot
-                inputItemStack.getItem().onCraftedBy(inputItemStack, playerIn.level(), playerIn);
+                inputItemStack.getItem().onCraftedBy(inputItemStack, playerIn);
 
                 // move result to the player inventory
                 if (!moveItemStackTo(inputItemStack, 3, 39, true)) {
@@ -195,7 +196,7 @@ public class PlaneWorkbenchContainer extends AbstractContainerMenu {
 
             slot.onTake(playerIn, inputItemStack);
             if (index == 2) {
-                playerIn.drop(inputItemStack, false);
+                playerIn.drop(inputItemStack, false, net.minecraft.util.Prediction.SERVER_ONLY);
             }
         }
 

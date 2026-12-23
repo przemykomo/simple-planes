@@ -1,5 +1,6 @@
 package xyz.przemyk.simpleplanes.upgrades.banner;
 
+import xyz.przemyk.simpleplanes.misc.Stacks;
 import xyz.przemyk.simpleplanes.client.render.PlaneRenderState;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -35,7 +36,7 @@ public class BannerUpgrade extends Upgrade {
     @Override
     public Tag serializeNBT() {
         CompoundTag compoundNBT = new CompoundTag();
-        compoundNBT.put("banner", banner.save(planeEntity.registryAccess()));
+        compoundNBT.put("banner", Stacks.save(planeEntity.registryAccess(), banner));
         return compoundNBT;
     }
 
@@ -43,7 +44,7 @@ public class BannerUpgrade extends Upgrade {
     public void deserializeNBT(CompoundTag nbt) {
         final Tag tag = nbt.get("banner");
         if (tag instanceof CompoundTag compoundTag) {
-            this.banner = ItemStack.parseOptional(planeEntity.registryAccess(), compoundTag);
+            this.banner = Stacks.load(planeEntity.registryAccess(), compoundTag);
         }
     }
 

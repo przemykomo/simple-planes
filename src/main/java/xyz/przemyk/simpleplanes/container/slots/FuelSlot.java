@@ -14,6 +14,6 @@ public class FuelSlot extends HandlerSlot {
 
     @Override
     public boolean mayPlace(@Nonnull ItemStack stack) {
-        return stack.getBurnTime(RecipeType.SMELTING) > 0;
+        return stack.getBurnTime(RecipeType.SMELTING, player.level().fuelValues()) > 0;
     }
 }

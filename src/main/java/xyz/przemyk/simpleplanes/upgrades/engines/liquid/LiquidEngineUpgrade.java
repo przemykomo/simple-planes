@@ -81,8 +81,8 @@ public class LiquidEngineUpgrade extends EngineUpgrade {
 
     @Override
     public void onRemoved() {
-        planeEntity.spawnAtLocation((ServerLevel) level(), itemStackHandler.getStackInSlot(0));
-        planeEntity.spawnAtLocation((ServerLevel) level(), itemStackHandler.getStackInSlot(1));
+        planeEntity.spawnAtLocation((ServerLevel) planeEntity.level(), itemStackHandler.getStackInSlot(0));
+        planeEntity.spawnAtLocation((ServerLevel) planeEntity.level(), itemStackHandler.getStackInSlot(1));
     }
 
     @Override

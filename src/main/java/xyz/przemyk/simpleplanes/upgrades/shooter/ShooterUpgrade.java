@@ -140,7 +140,7 @@ public class ShooterUpgrade extends Upgrade {
 
     @Override
     public void onRemoved() {
-        planeEntity.spawnAtLocation((ServerLevel) level(), itemStackHandler.getStackInSlot(0));
+        planeEntity.spawnAtLocation((ServerLevel) planeEntity.level(), itemStackHandler.getStackInSlot(0));
     }
 
     @Override

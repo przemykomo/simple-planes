@@ -1,5 +1,7 @@
 package xyz.przemyk.simpleplanes.blocks;
 
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import net.neoforged.neoforge.transfer.energy.EnergyHandlerUtil;
 import net.minecraft.core.BlockPos;
@@ -32,14 +34,14 @@ public class ChargingStationBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag pTag, HolderLookup.Provider pRegistries) {
-        super.saveAdditional(pTag, pRegistries);
-        pTag.putInt("energy", energyStorage.getEnergyStored());
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        output.putInt("energy", energyStorage.getEnergyStored());
     }
 
     @Override
-    protected void loadAdditional(CompoundTag pTag, HolderLookup.Provider pRegistries) {
-        super.loadAdditional(pTag, pRegistries);
-        energyStorage.setEnergy(pTag.getIntOr("energy", 0));
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        energyStorage.setEnergy(input.getIntOr("energy", 0));
     }
 }

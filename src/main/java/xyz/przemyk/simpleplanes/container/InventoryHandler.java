@@ -20,6 +20,11 @@ public class InventoryHandler extends ItemStacksResourceHandler {
         super(size);
     }
 
+    /** An empty inventory of another size: a bigger chest was put in. */
+    public void resize(int size) {
+        setStacks(NonNullList.withSize(size, ItemStack.EMPTY));
+    }
+
     public int getSlots() {
         return size();
     }

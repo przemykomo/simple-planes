@@ -1,5 +1,6 @@
 package xyz.przemyk.simpleplanes.container;
 
+import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
@@ -245,11 +246,11 @@ public class ModifyUpgradesContainer extends AbstractContainerMenu {
 
             if (serverPlayer.isAlive() && !serverPlayer.hasDisconnected()) {
                 for (ItemStack itemStack : notAttachedItemStacks) {
-                    serverPlayer.getInventory().placeItemBackInInventory(itemStack);
+                    serverPlayer.getInventory().placeItemBackInInventory(itemStack, net.minecraft.util.Prediction.SERVER_ONLY);
                 }
             } else {
                 for (ItemStack itemStack : notAttachedItemStacks) {
-                    serverPlayer.drop(itemStack, false);
+                    serverPlayer.drop(itemStack, false, net.minecraft.util.Prediction.SERVER_ONLY);
                 }
             }
         }
@@ -271,44 +272,16 @@ public class ModifyUpgradesContainer extends AbstractContainerMenu {
             super(14);
         }
 
+        // every change, from a slot or from code, comes through here
         @Override
-        public void setStackInSlot(int slot, @NotNull ItemStack stack) {
-            validateSlotIndex(slot);
+        public void set(int slot, ItemResource resource, int amount) {
             ItemStack previousStack = stacks.get(slot).copy();
-            ItemStack newStack = stack.copy();
-            stacks.set(slot, stack);
-            itemsChanged(previousStack, newStack, slot);
-            onContentsChanged(slot);
+            super.set(slot, resource, amount);
+            itemsChanged(previousStack, stacks.get(slot).copy(), slot);
         }
 
         @Override
-        public @NotNull ItemStack extractItem(int slot, int amount, boolean simulate) {
-            if (simulate) {
-                return super.extractItem(slot, amount, simulate);
-            } else {
-                ItemStack previousStack = stacks.get(slot).copy();
-                ItemStack result = super.extractItem(slot, amount, simulate);
-                ItemStack newStack = stacks.get(slot);
-                itemsChanged(previousStack, newStack, slot);
-                return result;
-            }
-        }
-
-        @Override
-        public @NotNull ItemStack insertItem(int slot, @NotNull ItemStack stack, boolean simulate) {
-            if (simulate) {
-                return super.insertItem(slot, stack, simulate);
-            } else {
-                ItemStack previousStack = stacks.get(slot).copy();
-                ItemStack result = super.insertItem(slot, stack, simulate);
-                ItemStack newStack = stacks.get(slot);
-                itemsChanged(previousStack, newStack, slot);
-                return result;
-            }
-        }
-
-        @Override
-        public int getSlotLimit(int slot) {
+        protected int getCapacity(int slot, ItemResource resource) {
             return 1;
         }
 

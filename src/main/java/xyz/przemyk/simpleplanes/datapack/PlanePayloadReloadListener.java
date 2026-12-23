@@ -1,7 +1,7 @@
 package xyz.przemyk.simpleplanes.datapack;
 
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
+import net.minecraft.resources.FileToIdConverter;
+import net.minecraft.util.ExtraCodecs;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -22,13 +22,12 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-public class PlanePayloadReloadListener extends SimpleJsonResourceReloadListener {
-    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
+public class PlanePayloadReloadListener extends SimpleJsonResourceReloadListener<JsonElement> {
     private static final Logger LOGGER = LogManager.getLogger();
     public static final Map<Item, PayloadEntry> payloadEntries = new HashMap<>();
 
     public PlanePayloadReloadListener() {
-        super(GSON, "plane_payload");
+        super(ExtraCodecs.JSON, FileToIdConverter.json("plane_payload"));
     }
 
     @Override
@@ -43,7 +42,7 @@ public class PlanePayloadReloadListener extends SimpleJsonResourceReloadListener
                 CompoundTag compoundTag;
                 if (jsonObject.has("entity_nbt")) {
                     String tag = GsonHelper.convertToString(jsonObject.get("entity_nbt"), "entity_nbt");
-                    compoundTag = TagParser.parseTag(tag);
+                    compoundTag = TagParser.parseCompoundFully(tag);
                 } else {
                     compoundTag = new CompoundTag();
                 }

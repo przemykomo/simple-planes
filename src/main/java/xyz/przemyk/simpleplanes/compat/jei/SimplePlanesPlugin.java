@@ -32,8 +32,7 @@ public class SimplePlanesPlugin implements IModPlugin {
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
         registration.addRecipes(PlaneWorkbenchRecipeCategory.RECIPE_TYPE,
-            Minecraft.getInstance().level.getRecipeManager()
-                .getAllRecipesFor(SimplePlanesRecipes.PLANE_WORKBENCH_RECIPE_TYPE.get()).stream().map(RecipeHolder::value).toList());
+            xyz.przemyk.simpleplanes.recipes.WorkbenchRecipes.all(Minecraft.getInstance().level).stream().map(RecipeHolder::value).toList());
     }
 
     @Override

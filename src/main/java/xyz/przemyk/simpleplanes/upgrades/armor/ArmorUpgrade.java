@@ -29,7 +29,7 @@ public class ArmorUpgrade extends Upgrade {
 
     @Override
     public void onApply(ItemStack itemStack) {
-        planeEntity.level().registryAccess().registry(Registries.ENCHANTMENT).flatMap(registry -> registry.getHolder(Enchantments.PROTECTION)).ifPresent(enchant -> {
+        planeEntity.level().registryAccess().lookup(Registries.ENCHANTMENT).flatMap(registry -> registry.getHolder(Enchantments.PROTECTION)).ifPresent(enchant -> {
             protectionLevel = itemStack.getEnchantmentLevel(enchant);
         });
     }
@@ -41,7 +41,7 @@ public class ArmorUpgrade extends Upgrade {
         if (entityType == SimplePlanesEntities.PLANE.get()) {
             renderState.draw(modelEntry.normal(), matrixStack, collector, protectionLevel > 0 ? RenderTypes.armorCutoutNoCullGlint(modelEntry.normalTexture()) : RenderTypes.armorCutoutNoCull(modelEntry.normalTexture()));
 
-            renderState.draw(UpgradesModels.ARMOR_WINDOW, matrixStack, collector, RenderTypes.itemEntityTranslucentCull(modelEntry.normalTexture()));
+            renderState.draw(UpgradesModels.ARMOR_WINDOW, matrixStack, collector, RenderTypes.entityTranslucentCull(modelEntry.normalTexture()));
         } else if (entityType == SimplePlanesEntities.LARGE_PLANE.get()) {
             renderState.draw(modelEntry.large(), matrixStack, collector, protectionLevel > 0 ? RenderTypes.armorCutoutNoCullGlint(modelEntry.largeTexture()) : RenderTypes.armorCutoutNoCull(modelEntry.largeTexture()));
         } else if (entityType == SimplePlanesEntities.CARGO_PLANE.get()) {
@@ -65,7 +65,7 @@ public class ArmorUpgrade extends Upgrade {
     public ItemStack getItemStack() {
         ItemStack itemStack = SimplePlanesItems.ARMOR.get().getDefaultInstance();
         if (protectionLevel > 0) {
-            planeEntity.level().registryAccess().registry(Registries.ENCHANTMENT).flatMap(registry -> registry.getHolder(Enchantments.PROTECTION)).ifPresent(enchant -> {
+            planeEntity.level().registryAccess().lookup(Registries.ENCHANTMENT).flatMap(registry -> registry.getHolder(Enchantments.PROTECTION)).ifPresent(enchant -> {
                 itemStack.enchant(enchant, protectionLevel);
             });
         }

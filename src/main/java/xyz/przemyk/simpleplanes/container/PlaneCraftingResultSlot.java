@@ -22,7 +22,7 @@ public class PlaneCraftingResultSlot extends HandlerSlot {
 
     @Override
     public void onTake(Player thePlayer, ItemStack stack) {
-        stack.onCraftedBy(player.level(), player, 1);
+        stack.onCraftedBy(player, 1);
         container.onCrafting();
     }
 }

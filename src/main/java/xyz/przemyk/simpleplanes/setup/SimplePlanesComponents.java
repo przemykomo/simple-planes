@@ -11,7 +11,7 @@ import java.util.function.Supplier;
 
 public class SimplePlanesComponents {
 
-    public static final DeferredRegister.DataComponents DATA_COMPONENT_TYPES = DeferredRegister.createDataComponents(SimplePlanesMod.MODID);
+    public static final DeferredRegister.DataComponents DATA_COMPONENT_TYPES = DeferredRegister.createDataComponents(net.minecraft.core.registries.Registries.DATA_COMPONENT_TYPE, SimplePlanesMod.MODID);
 
     public static void init(IEventBus bus) {
         DATA_COMPONENT_TYPES.register(bus);

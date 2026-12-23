@@ -68,7 +68,7 @@ public class SupplyCrateUpgrade extends LargeUpgrade {
         renderState.drawBlock(state, matrixStack, collector);
         matrixStack.scale(0.875f, 0.875f, 0.875f);
         matrixStack.translate(0.0625f, 0.25f, 0.0625f);
-        state = Blocks.WHITE_WOOL.defaultBlockState();
+        state = Blocks.WOOL.white().defaultBlockState();
         renderState.drawBlock(state, matrixStack, collector);
         matrixStack.popPose();
     }
@@ -84,7 +84,7 @@ public class SupplyCrateUpgrade extends LargeUpgrade {
         for (int i = 0; i < itemStackHandler.getSlots(); i++) {
             ItemStack itemStack = itemStackHandler.getStackInSlot(i);
             if (!itemStack.isEmpty()) {
-                planeEntity.spawnAtLocation((ServerLevel) level(), itemStack);
+                planeEntity.spawnAtLocation((ServerLevel) planeEntity.level(), itemStack);
             }
         }
     }

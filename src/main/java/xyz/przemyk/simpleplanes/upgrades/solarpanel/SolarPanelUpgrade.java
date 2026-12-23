@@ -1,5 +1,6 @@
 package xyz.przemyk.simpleplanes.upgrades.solarpanel;
 
+import net.minecraft.world.attribute.EnvironmentAttributes;
 import xyz.przemyk.simpleplanes.client.render.PlaneRenderState;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
@@ -52,9 +53,9 @@ public class SolarPanelUpgrade extends Upgrade {
         EntityType<?> entityType = planeEntity.getType();
         UpgradesModels.ModelEntry modelEntry = UpgradesModels.MODEL_ENTRIES.get(getType());
         if (entityType == SimplePlanesEntities.PLANE.get()) {
-            renderState.draw(modelEntry.normal(), matrixStack, collector, RenderTypes.itemEntityTranslucentCull(modelEntry.normalTexture()));
+            renderState.draw(modelEntry.normal(), matrixStack, collector, RenderTypes.entityTranslucentCull(modelEntry.normalTexture()));
         } else if(entityType == SimplePlanesEntities.LARGE_PLANE.get()) {
-            renderState.draw(modelEntry.large(), matrixStack, collector, RenderTypes.itemEntityTranslucentCull(modelEntry.largeTexture()));
+            renderState.draw(modelEntry.large(), matrixStack, collector, RenderTypes.entityTranslucentCull(modelEntry.largeTexture()));
         } else if (entityType == SimplePlanesEntities.CARGO_PLANE.get()) {
             renderState.draw(modelEntry.cargo(), matrixStack, collector, RenderTypes.armorCutoutNoCull(modelEntry.cargoTexture()));
         }
@@ -76,7 +77,7 @@ public class SolarPanelUpgrade extends Upgrade {
     }
 
     public static float getSunBrightness(Level world, float partialTicks) {
-        float f = world.getTimeOfDay(partialTicks);
+        float f = world.environmentAttributes().getDimensionValue(EnvironmentAttributes.SUN_ANGLE) / 360.0F;
         float f1 = 1.0F - (Mth.cos(f * ((float) Math.PI * 2F)) * 2.0F + 0.2F);
         f1 = Mth.clamp(f1, 0.0F, 1.0F);
         f1 = 1.0F - f1;

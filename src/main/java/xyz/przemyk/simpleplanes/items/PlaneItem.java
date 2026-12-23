@@ -1,5 +1,7 @@
 package xyz.przemyk.simpleplanes.items;
 
+import java.util.function.Consumer;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -40,14 +42,14 @@ public class PlaneItem extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack pStack, TooltipContext pContext, List<Component> pTooltipComponents, TooltipFlag pTooltipFlag) {
+    public void appendHoverText(ItemStack pStack, TooltipContext pContext, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag pTooltipFlag) {
         CompoundTag entityTag = pStack.get(SimplePlanesComponents.ENTITY_TAG);
 
         if (entityTag != null) {
             if (entityTag.contains("material")) {
                 Block block = BuiltInRegistries.BLOCK.getValue(Identifier.parse(entityTag.getStringOr("material", "")));
                 if (block != null) {
-                    pTooltipComponents.add(Component.translatable(SimplePlanesMod.MODID + ".material").append(block.getName()));
+                    tooltip.accept(Component.translatable(SimplePlanesMod.MODID + ".material").append(block.getName()));
                 }
             }
             if (entityTag.contains("upgrades")) {
@@ -56,9 +58,9 @@ public class PlaneItem extends Item {
                     CompoundTag upgradeNbt = upgradesNBT.getCompoundOrEmpty(key);
                     Identifier resourceLocation = Identifier.parse(key);
                     if (upgradeNbt.contains("desc")) {
-                        pTooltipComponents.add(Component.literal(upgradeNbt.getStringOr("desc", "")));
+                        tooltip.accept(Component.literal(upgradeNbt.getStringOr("desc", "")));
                     } else {
-                        pTooltipComponents.add(Component.translatable("name." + resourceLocation.toString().replace(":", ".")));
+                        tooltip.accept(Component.translatable("name." + resourceLocation.toString().replace(":", ".")));
                     }
                 }
             }

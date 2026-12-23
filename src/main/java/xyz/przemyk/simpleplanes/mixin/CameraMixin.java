@@ -31,7 +31,7 @@ public class CameraMixin {
         )
     )
     private void wrapSetPos(Camera camera, double x, double y, double z, Operation<Void> original) {
-        Entity player = camera.getEntity();
+        Entity player = camera.entity();
         if (player.getVehicle() instanceof PlaneEntity planeEntity && !camera.isDetached()) {
             float heightDiff = -0.3f;
 //            if (planeEntity instanceof LargePlaneEntity) {

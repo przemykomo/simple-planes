@@ -24,7 +24,7 @@ public class ParachuteItem extends Item {
                 ParachuteEntity parachuteEntity = new ParachuteEntity(level);
                 parachuteEntity.setPos(player.position());
                 parachuteEntity.setDeltaMovement(player.getDeltaMovement());
-                player.startRiding(parachuteEntity, true);
+                player.startRiding(parachuteEntity, true, true);
                 level.addFreshEntity(parachuteEntity);
             }
             player.playSound(SoundEvents.ARMOR_EQUIP_LEATHER.value(), 1.0f, 1.0f);

@@ -41,6 +41,10 @@ public class ModBusClientEventHandler {
         PassengerTilt.register(event);
     }
 
+    public static void receiveRecipes(net.neoforged.neoforge.client.event.RecipesReceivedEvent event) {
+        xyz.przemyk.simpleplanes.recipes.WorkbenchRecipes.receive(java.util.List.copyOf(event.getRecipeMap().byType(xyz.przemyk.simpleplanes.setup.SimplePlanesRecipes.PLANE_WORKBENCH_RECIPE_TYPE.get())));
+    }
+
     @SubscribeEvent
     public static void planeColor(RegisterColorHandlersEvent.ItemTintSources event) {
         event.register(Identifier.fromNamespaceAndPath(SimplePlanesMod.MODID, "plane_material"), PlaneItemColors.CODEC);

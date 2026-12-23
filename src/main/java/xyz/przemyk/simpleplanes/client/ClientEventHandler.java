@@ -50,20 +50,10 @@ public class ClientEventHandler {
         }
     }
 
-    @SuppressWarnings("rawtypes")
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onRenderPost(RenderLivingEvent.Post<?, ?, ?> event) {
-        LivingEntity livingEntity = event.getEntity();
-        Entity entity = livingEntity.getRootVehicle();
-        if (entity instanceof PlaneEntity planeEntity) {
+        if (event.getRenderState().getRenderData(PassengerTilt.KEY) != null) {
             event.getPoseStack().popPose();
-
-            if (MathUtil.degreesDifferenceAbs(planeEntity.rotationRoll, 0) > 90) {
-                livingEntity.yHeadRot = planeEntity.getYRot() * 2 - event.getEntity().yHeadRot;
-            }
-            if (MathUtil.degreesDifferenceAbs(planeEntity.prevRotationRoll, 0) > 90) {
-                livingEntity.yHeadRotO = planeEntity.yRotO * 2 - event.getEntity().yHeadRotO;
-            }
         }
     }
 

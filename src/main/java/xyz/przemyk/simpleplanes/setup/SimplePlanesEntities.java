@@ -1,12 +1,13 @@
 package xyz.przemyk.simpleplanes.setup;
 
-import com.google.common.collect.ImmutableSet;
+import net.minecraft.resources.Identifier;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.flag.FeatureFlags;
 import net.neoforged.bus.EventBus;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -23,14 +24,18 @@ public class SimplePlanesEntities {
         ENTITIES.register(bus);
     }
 
-    public static final Supplier<EntityType<PlaneEntity>> PLANE = ENTITIES.register("plane", () -> createEntityType(PlaneEntity::new, EntityDimensions.scalable(2.5F, 1.8F)));
-    public static final Supplier<EntityType<LargePlaneEntity>> LARGE_PLANE = ENTITIES.register("large_plane", () -> createEntityType(LargePlaneEntity::new, EntityDimensions.scalable(3F, 2.3F)));
-    public static final Supplier<EntityType<CargoPlaneEntity>> CARGO_PLANE = ENTITIES.register("cargo_plane", () -> createEntityType(CargoPlaneEntity::new, EntityDimensions.scalable(3F, 2.3F)));
-    public static final Supplier<EntityType<HelicopterEntity>> HELICOPTER = ENTITIES.register("helicopter", () -> createEntityType(HelicopterEntity::new, EntityDimensions.scalable(2.5F, 2.2F)));
+    public static final Supplier<EntityType<PlaneEntity>> PLANE = ENTITIES.register("plane", () -> createEntityType("plane", PlaneEntity::new, EntityDimensions.scalable(2.5F, 1.8F)));
+    public static final Supplier<EntityType<LargePlaneEntity>> LARGE_PLANE = ENTITIES.register("large_plane", () -> createEntityType("large_plane", LargePlaneEntity::new, EntityDimensions.scalable(3F, 2.3F)));
+    public static final Supplier<EntityType<CargoPlaneEntity>> CARGO_PLANE = ENTITIES.register("cargo_plane", () -> createEntityType("cargo_plane", CargoPlaneEntity::new, EntityDimensions.scalable(3F, 2.3F)));
+    public static final Supplier<EntityType<HelicopterEntity>> HELICOPTER = ENTITIES.register("helicopter", () -> createEntityType("helicopter", HelicopterEntity::new, EntityDimensions.scalable(2.5F, 2.2F)));
 
-    public static final Supplier<EntityType<ParachuteEntity>> PARACHUTE = ENTITIES.register("parachute", () -> createEntityType(ParachuteEntity::new, EntityDimensions.scalable(1.0F, 1.0F)));
+    public static final Supplier<EntityType<ParachuteEntity>> PARACHUTE = ENTITIES.register("parachute", () -> createEntityType("parachute", ParachuteEntity::new, EntityDimensions.scalable(1.0F, 1.0F)));
 
-    private static <T extends Entity> EntityType<T> createEntityType(EntityType.EntityFactory<T> factory, EntityDimensions size) {
-        return new EntityType<T>(factory, MobCategory.MISC, true, true, false, true, ImmutableSet.of(), size, 1.0f, 5, 3, FeatureFlags.VANILLA_SET);
+    private static <T extends Entity> EntityType<T> createEntityType(String name, EntityType.EntityFactory<T> factory, EntityDimensions size) {
+        return EntityType.Builder.of(factory, MobCategory.MISC)
+                .sized(size.width(), size.height())
+                .clientTrackingRange(5)
+                .updateInterval(3)
+                .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(SimplePlanesMod.MODID, name)));
     }
 }

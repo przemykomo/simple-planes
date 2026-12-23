@@ -44,7 +44,7 @@ public class FoldingUpgrade extends Upgrade {
         }
 
         matrixStack.rotate(Axis.XP.rotationDegrees(-90));
-        collector.submitModelPart(UpgradesModels.SHULKER_FOLDING.getLid(), matrixStack, Sheets.DEFAULT_SHULKER_TEXTURE_LOCATION.renderType(RenderTypes::entityCutout), renderState.lightCoords, OverlayTexture.NO_OVERLAY,
+        collector.submitModelPart(UpgradesModels.SHULKER_FOLDING.root().getChild("lid"), matrixStack, Sheets.DEFAULT_SHULKER_TEXTURE_LOCATION.renderType(RenderTypes::entityCutout), renderState.lightCoords, OverlayTexture.NO_OVERLAY,
                 Minecraft.getInstance().getAtlasManager().get(Sheets.DEFAULT_SHULKER_TEXTURE_LOCATION));
         matrixStack.popPose();
     }

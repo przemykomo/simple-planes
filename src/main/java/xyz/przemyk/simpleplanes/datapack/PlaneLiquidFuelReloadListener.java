@@ -1,7 +1,7 @@
 package xyz.przemyk.simpleplanes.datapack;
 
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
+import net.minecraft.resources.FileToIdConverter;
+import net.minecraft.util.ExtraCodecs;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -17,15 +17,14 @@ import org.apache.logging.log4j.Logger;
 import java.util.HashMap;
 import java.util.Map;
 
-public class PlaneLiquidFuelReloadListener extends SimpleJsonResourceReloadListener {
+public class PlaneLiquidFuelReloadListener extends SimpleJsonResourceReloadListener<JsonElement> {
 
-    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
     private static final Logger LOGGER = LogManager.getLogger();
 
     public static final Map<Fluid, Integer> fuelMap = new HashMap<>();
 
     public PlaneLiquidFuelReloadListener() {
-        super(GSON, "plane_liquid_fuels");
+        super(ExtraCodecs.JSON, FileToIdConverter.json("plane_liquid_fuels"));
     }
 
     @Override

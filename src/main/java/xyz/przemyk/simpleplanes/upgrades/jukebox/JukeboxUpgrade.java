@@ -1,5 +1,6 @@
 package xyz.przemyk.simpleplanes.upgrades.jukebox;
 
+import xyz.przemyk.simpleplanes.misc.Stacks;
 import net.minecraft.server.level.ServerLevel;
 import xyz.przemyk.simpleplanes.client.render.PlaneRenderState;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -38,12 +39,12 @@ public class JukeboxUpgrade extends LargeUpgrade {
 
     @Override
     public Tag serializeNBT() {
-        return record.save(planeEntity.registryAccess());
+        return Stacks.save(planeEntity.registryAccess(), record);
     }
 
     @Override
     public void deserializeNBT(CompoundTag nbt) {
-        record = ItemStack.parseOptional(planeEntity.registryAccess(), nbt);
+        record = Stacks.load(planeEntity.registryAccess(), nbt);
     }
 
     @Override
@@ -93,7 +94,7 @@ public class JukeboxUpgrade extends LargeUpgrade {
 
     @Override
     public void onRemoved() {
-        planeEntity.spawnAtLocation((ServerLevel) level(), record);
+        planeEntity.spawnAtLocation((ServerLevel) planeEntity.level(), record);
         if (planeEntity.level().isClientSide()) {
             MovingSound.remove(planeEntity);
         }

@@ -78,7 +78,7 @@ public class ChestUpgrade extends LargeUpgrade {
         for (int i = 0; i < itemStackHandler.getSlots(); i++) {
             ItemStack itemStack = itemStackHandler.getStackInSlot(i);
             if (!itemStack.isEmpty()) {
-                planeEntity.spawnAtLocation((ServerLevel) level(), itemStack);
+                planeEntity.spawnAtLocation((ServerLevel) planeEntity.level(), itemStack);
             }
         }
     }
@@ -120,7 +120,7 @@ public class ChestUpgrade extends LargeUpgrade {
     @Override
     public void onApply(ItemStack itemStack) {
         chestType = itemStack.getItem();
-        itemStackHandler.setSize(IronChestsCompat.getSize(BuiltInRegistries.ITEM.getKey(chestType).toString()));
+        itemStackHandler.resize(IronChestsCompat.getSize(BuiltInRegistries.ITEM.getKey(chestType).toString()));
     }
 
     @Override

@@ -1,5 +1,7 @@
 package xyz.przemyk.simpleplanes.upgrades.payload;
 
+import net.minecraft.util.ProblemReporter;
+import net.minecraft.world.level.storage.TagValueInput;
 import xyz.przemyk.simpleplanes.client.render.PlaneRenderState;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -106,8 +108,8 @@ public class PayloadUpgrade extends LargeUpgrade {
     @Override
     public void dropAsPayload() {
         if (payloadEntry != null) {
-            Entity entity = payloadEntry.dropSpawnEntity().create(planeEntity.level());
-            entity.load(payloadEntry.compoundTag());
+            Entity entity = payloadEntry.dropSpawnEntity().create(planeEntity.level(), net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+            entity.load(TagValueInput.create(ProblemReporter.DISCARDING, planeEntity.registryAccess(), payloadEntry.compoundTag()));
             entity.setPos(planeEntity.position());
             entity.setDeltaMovement(planeEntity.getDeltaMovement());
             planeEntity.level().addFreshEntity(entity);
