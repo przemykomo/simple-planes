@@ -1,5 +1,6 @@
 package xyz.przemyk.simpleplanes.mixin;
 
+import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.client.Camera;
@@ -16,21 +17,19 @@ import xyz.przemyk.simpleplanes.entities.PlaneEntity;
 @Mixin(Camera.class)
 public class CameraMixin {
 
-    @Shadow private float partialTickTime;
-
     @Shadow private float eyeHeight;
 
     @Shadow private float eyeHeightOld;
 
     @WrapOperation(
-        method = "setup",
+        method = "alignWithEntity",
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/client/Camera;setPosition(DDD)V",
             ordinal = 0
         )
     )
-    private void wrapSetPos(Camera camera, double x, double y, double z, Operation<Void> original) {
+    private void wrapSetPos(Camera camera, double x, double y, double z, Operation<Void> original, @Local(argsOnly = true) float partialTick) {
         Entity player = camera.entity();
         if (player.getVehicle() instanceof PlaneEntity planeEntity && !camera.isDetached()) {
             float heightDiff = -0.3f;
@@ -38,7 +37,7 @@ public class CameraMixin {
 //                heightDiff = -0.5f;
 //            }
 
-            double partialTicks = this.partialTickTime;
+            double partialTicks = partialTick;
 
             Quaternionf qPrev = planeEntity.getQ_Prev();
             Quaternionf qNow = planeEntity.getQ_Client();
