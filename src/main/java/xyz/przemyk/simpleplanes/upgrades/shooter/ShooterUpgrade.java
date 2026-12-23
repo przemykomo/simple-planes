@@ -1,7 +1,7 @@
 package xyz.przemyk.simpleplanes.upgrades.shooter;
 
-import net.minecraft.Util;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.util.Util;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -153,7 +153,7 @@ public class ShooterUpgrade extends Upgrade {
     }
 
     @Override
-    public void renderScreenBg(GuiGraphics guiGraphics, int x, int y, float partialTicks, PlaneInventoryScreen screen) {
-        guiGraphics.blit(PlaneInventoryScreen.GUI, screen.getGuiLeft() + 133, screen.getGuiTop() + 61, 226, 0, 18, 18);
+    public void renderScreenBg(GuiGraphicsExtractor guiGraphics, int x, int y, float partialTicks, PlaneInventoryScreen screen) {
+        guiGraphics.blit(PlaneInventoryScreen.GUI, screen.getLeftPos() + 133, screen.getTopPos() + 61, 226, 0, 18, 18);
     }
 }

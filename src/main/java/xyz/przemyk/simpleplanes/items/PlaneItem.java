@@ -4,10 +4,9 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.EntityType;
@@ -45,7 +44,7 @@ public class PlaneItem extends Item {
 
         if (entityTag != null) {
             if (entityTag.contains("material")) {
-                Block block = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(entityTag.getString("material")));
+                Block block = BuiltInRegistries.BLOCK.get(Identifier.parse(entityTag.getString("material")));
                 if (block != null) {
                     pTooltipComponents.add(Component.translatable(SimplePlanesMod.MODID + ".material").append(block.getName()));
                 }
@@ -54,7 +53,7 @@ public class PlaneItem extends Item {
                 CompoundTag upgradesNBT = entityTag.getCompound("upgrades");
                 for (String key : upgradesNBT.getAllKeys()) {
                     CompoundTag upgradeNbt = upgradesNBT.getCompound(key);
-                    ResourceLocation resourceLocation = ResourceLocation.parse(key);
+                    Identifier resourceLocation = Identifier.parse(key);
                     if (upgradeNbt.contains("desc")) {
                         pTooltipComponents.add(Component.literal(upgradeNbt.getString("desc")));
                     } else {
@@ -66,11 +65,11 @@ public class PlaneItem extends Item {
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level worldIn, Player playerIn, InteractionHand handIn) {
+    public InteractionResult use(Level worldIn, Player playerIn, InteractionHand handIn) {
         ItemStack itemstack = playerIn.getItemInHand(handIn);
         HitResult hitResult = getPlayerPOVHitResult(worldIn, playerIn, ClipContext.Fluid.ANY);
         if (hitResult.getType() == HitResult.Type.MISS) {
-            return InteractionResultHolder.pass(itemstack);
+            return InteractionResult.PASS;
         } else {
             Vec3 vec3d = playerIn.getViewVector(1.0F);
             List<Entity> list = worldIn.getEntities(playerIn, playerIn.getBoundingBox().expandTowards(vec3d.scale(5.0D)).inflate(1.0D), ENTITY_PREDICATE);
@@ -80,7 +79,7 @@ public class PlaneItem extends Item {
                 for (Entity entity : list) {
                     AABB aabb = entity.getBoundingBox().inflate(entity.getPickRadius());
                     if (aabb.contains(vec3d1)) {
-                        return InteractionResultHolder.pass(itemstack);
+                        return InteractionResult.PASS;
                     }
                 }
             }
@@ -100,7 +99,7 @@ public class PlaneItem extends Item {
                     planeEntity.readAdditionalSaveData(entityTag);
                 }
                 if (!worldIn.noCollision(planeEntity, planeEntity.getBoundingBox().inflate(-0.1D))) {
-                    return InteractionResultHolder.fail(itemstack);
+                    return InteractionResult.FAIL;
                 } else {
                     if (!worldIn.isClientSide) {
                         worldIn.addFreshEntity(planeEntity);
@@ -109,10 +108,10 @@ public class PlaneItem extends Item {
                         }
                     }
                     playerIn.awardStat(Stats.ITEM_USED.get(this));
-                    return InteractionResultHolder.success(itemstack);
+                    return InteractionResult.SUCCESS;
                 }
             } else {
-                return InteractionResultHolder.pass(itemstack);
+                return InteractionResult.PASS;
             }
         }
     }
