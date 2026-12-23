@@ -1,17 +1,15 @@
 package xyz.przemyk.simpleplanes.upgrades.armor;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.model.EntityModel;
+import xyz.przemyk.simpleplanes.client.render.PlaneModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
-import xyz.przemyk.simpleplanes.entities.PlaneEntity;
 
-public class LargeArmorModel extends EntityModel<PlaneEntity> {
+public class LargeArmorModel extends PlaneModel {
 	private final ModelPart Armor;
 
 	public LargeArmorModel(ModelPart root) {
+		super(root);
 		this.Armor = root.getChild("Armor");
 	}
 
@@ -47,11 +45,5 @@ public class LargeArmorModel extends EntityModel<PlaneEntity> {
 		return LayerDefinition.create(meshdefinition, 256, 256);
 	}
 
-	@Override
-	public void setupAnim(PlaneEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {}
 
-	@Override
-	public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
-		Armor.render(poseStack, vertexConsumer, packedLight, packedOverlay);
-	}
 }

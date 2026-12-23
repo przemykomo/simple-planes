@@ -1,10 +1,9 @@
 package xyz.przemyk.simpleplanes.upgrades.seats;
 
+import xyz.przemyk.simpleplanes.client.render.PlaneRenderState;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.Identifier;
@@ -31,22 +30,18 @@ public class SeatsUpgrade extends Upgrade {
     }
 
     @Override
-    public void render(PoseStack matrixStack, MultiBufferSource buffer, int packedLight, float partialTicks) {
+    public void render(PlaneRenderState renderState, PoseStack matrixStack, SubmitNodeCollector collector) {
         EntityType<?> entityType = planeEntity.getType();
         if (entityType == SimplePlanesEntities.PLANE.get()) {
-            VertexConsumer vertexconsumer = ItemRenderer.getArmorFoilBuffer(buffer, RenderType.armorCutoutNoCull(TEXTURE), false);
-            UpgradesModels.SEATS.renderToBuffer(matrixStack, vertexconsumer, packedLight, OverlayTexture.NO_OVERLAY);
-            UpgradesModels.WOODEN_SEATS.renderToBuffer(matrixStack, buffer.getBuffer(UpgradesModels.SEATS.renderType(PlaneRenderer.getMaterialTexture(planeEntity))), packedLight, OverlayTexture.NO_OVERLAY);
+            renderState.draw(UpgradesModels.SEATS, matrixStack, collector, RenderTypes.armorCutoutNoCull(TEXTURE));
+            renderState.draw(UpgradesModels.WOODEN_SEATS, matrixStack, collector, UpgradesModels.SEATS.renderType(PlaneRenderer.getMaterialTexture(planeEntity)));
         } else if (entityType == SimplePlanesEntities.LARGE_PLANE.get()) {
-            VertexConsumer vertexconsumer = ItemRenderer.getArmorFoilBuffer(buffer, RenderType.armorCutoutNoCull(LARGE_TEXTURE), false);
-            UpgradesModels.LARGE_SEATS.renderToBuffer(matrixStack, vertexconsumer, packedLight, OverlayTexture.NO_OVERLAY);
+            renderState.draw(UpgradesModels.LARGE_SEATS, matrixStack, collector, RenderTypes.armorCutoutNoCull(LARGE_TEXTURE));
         } else if (entityType == SimplePlanesEntities.CARGO_PLANE.get()) {
-            VertexConsumer vertexconsumer = ItemRenderer.getArmorFoilBuffer(buffer, RenderType.armorCutoutNoCull(CARGO_TEXTURE), false);
-            UpgradesModels.CARGO_SEATS.renderToBuffer(matrixStack, vertexconsumer, packedLight, OverlayTexture.NO_OVERLAY);
+            renderState.draw(UpgradesModels.CARGO_SEATS, matrixStack, collector, RenderTypes.armorCutoutNoCull(CARGO_TEXTURE));
         } else {
-            VertexConsumer vertexconsumer = ItemRenderer.getArmorFoilBuffer(buffer, RenderType.armorCutoutNoCull(HELI_TEXTURE), false);
-            UpgradesModels.HELI_SEATS.renderToBuffer(matrixStack, vertexconsumer, packedLight, OverlayTexture.NO_OVERLAY);
-            UpgradesModels.WOODEN_HELI_SEATS.renderToBuffer(matrixStack, buffer.getBuffer(UpgradesModels.SEATS.renderType(PlaneRenderer.getMaterialTexture(planeEntity))), packedLight, OverlayTexture.NO_OVERLAY);
+            renderState.draw(UpgradesModels.HELI_SEATS, matrixStack, collector, RenderTypes.armorCutoutNoCull(HELI_TEXTURE));
+            renderState.draw(UpgradesModels.WOODEN_HELI_SEATS, matrixStack, collector, UpgradesModels.SEATS.renderType(PlaneRenderer.getMaterialTexture(planeEntity)));
         }
     }
 

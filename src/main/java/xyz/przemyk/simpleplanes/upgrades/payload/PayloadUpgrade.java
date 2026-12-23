@@ -1,9 +1,10 @@
 package xyz.przemyk.simpleplanes.upgrades.payload;
 
+import xyz.przemyk.simpleplanes.client.render.PlaneRenderState;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -37,7 +38,7 @@ public class PayloadUpgrade extends LargeUpgrade {
     }
 
     @Override
-    public void render(PoseStack matrixStack, MultiBufferSource buffer, int packedLight, float partialTicks) {
+    public void render(PlaneRenderState renderState, PoseStack matrixStack, SubmitNodeCollector collector) {
         if (payloadEntry != null) {
             matrixStack.pushPose();
             EntityType<?> entityType = planeEntity.getType();
@@ -48,11 +49,11 @@ public class PayloadUpgrade extends LargeUpgrade {
                 matrixStack.translate(0, 0, 0.1);
             }
 
-            matrixStack.mulPose(Axis.ZP.rotationDegrees(180));
+            matrixStack.rotate(Axis.ZP.rotationDegrees(180));
             matrixStack.translate(-0.4, -1, 0.3);
             matrixStack.scale(0.82f, 0.82f, 0.82f);
             BlockState state = payloadEntry.renderBlock().defaultBlockState();
-            Minecraft.getInstance().getBlockRenderer().renderSingleBlock(state, matrixStack, buffer, packedLight, OverlayTexture.NO_OVERLAY, ModelData.EMPTY, null);
+            renderState.drawBlock(state, matrixStack, collector);
             matrixStack.popPose();
         }
     }

@@ -1,17 +1,15 @@
 package xyz.przemyk.simpleplanes.upgrades.booster;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.model.EntityModel;
+import xyz.przemyk.simpleplanes.client.render.PlaneModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
-import xyz.przemyk.simpleplanes.entities.PlaneEntity;
 
-public class HeliBoosterModel extends EntityModel<PlaneEntity> {
+public class HeliBoosterModel extends PlaneModel {
 	private final ModelPart Booster;
 
 	public HeliBoosterModel(ModelPart root) {
+		super(root);
 		this.Booster = root.getChild("Booster");
 	}
 
@@ -36,11 +34,5 @@ public class HeliBoosterModel extends EntityModel<PlaneEntity> {
 		return LayerDefinition.create(meshdefinition, 128, 128);
 	}
 
-	@Override
-	public void setupAnim(PlaneEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {}
 
-	@Override
-	public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
-		Booster.render(poseStack, vertexConsumer, packedLight, packedOverlay);
-	}
 }

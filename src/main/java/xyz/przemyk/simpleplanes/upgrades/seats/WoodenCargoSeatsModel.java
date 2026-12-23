@@ -1,18 +1,16 @@
 package xyz.przemyk.simpleplanes.upgrades.seats;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.model.EntityModel;
+import xyz.przemyk.simpleplanes.client.render.PlaneModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
-import xyz.przemyk.simpleplanes.entities.PlaneEntity;
 
-public class WoodenCargoSeatsModel extends EntityModel<PlaneEntity> {
+public class WoodenCargoSeatsModel extends PlaneModel {
 
 	private final ModelPart Seat;
 
 	public WoodenCargoSeatsModel(ModelPart root) {
+		super(root);
 		this.Seat = root.getChild("Seat");
 	}
 
@@ -35,11 +33,5 @@ public class WoodenCargoSeatsModel extends EntityModel<PlaneEntity> {
 		return LayerDefinition.create(meshdefinition, 16, 16);
 	}
 
-	@Override
-	public void setupAnim(PlaneEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {}
 
-	@Override
-	public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
-		Seat.render(poseStack, vertexConsumer, packedLight, packedOverlay);
-	}
 }

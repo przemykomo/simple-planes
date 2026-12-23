@@ -1,17 +1,15 @@
 package xyz.przemyk.simpleplanes.upgrades.armor;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.model.EntityModel;
+import xyz.przemyk.simpleplanes.client.render.PlaneModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
-import xyz.przemyk.simpleplanes.entities.PlaneEntity;
 
-public class ArmorWindowModel extends EntityModel<PlaneEntity> {
+public class ArmorWindowModel extends PlaneModel {
 	private final ModelPart bb_main;
 
 	public ArmorWindowModel(ModelPart root) {
+		super(root);
 		this.bb_main = root.getChild("bb_main");
 	}
 
@@ -26,11 +24,5 @@ public class ArmorWindowModel extends EntityModel<PlaneEntity> {
 		return LayerDefinition.create(meshdefinition, 128, 128);
 	}
 
-	@Override
-	public void setupAnim(PlaneEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {}
 
-	@Override
-	public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
-		bb_main.render(poseStack, vertexConsumer, packedLight, packedOverlay);
-	}
 }

@@ -1,7 +1,8 @@
 package xyz.przemyk.simpleplanes.upgrades.floating;
 
+import xyz.przemyk.simpleplanes.client.render.PlaneRenderState;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -37,11 +38,11 @@ public class FloatingUpgrade extends Upgrade {
     }
 
     @Override
-    public void render(PoseStack matrixStack, MultiBufferSource buffer, int packedLight, float partialTicks) {
-        super.render(matrixStack, buffer, packedLight, partialTicks);
+    public void render(PlaneRenderState renderState, PoseStack matrixStack, SubmitNodeCollector collector) {
+        super.render(renderState, matrixStack, collector);
 
         if (planeEntity.getType() == SimplePlanesEntities.CARGO_PLANE.get()) {
-            UpgradesModels.WOODEN_CARGO_FLOATING.renderToBuffer(matrixStack, buffer.getBuffer(UpgradesModels.SEATS.renderType(PlaneRenderer.getMaterialTexture(planeEntity))), packedLight, OverlayTexture.NO_OVERLAY);
+            renderState.draw(UpgradesModels.WOODEN_CARGO_FLOATING, matrixStack, collector, UpgradesModels.SEATS.renderType(PlaneRenderer.getMaterialTexture(planeEntity)));
         }
     }
 

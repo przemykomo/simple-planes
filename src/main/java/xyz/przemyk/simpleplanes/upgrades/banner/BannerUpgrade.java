@@ -1,7 +1,8 @@
 package xyz.przemyk.simpleplanes.upgrades.banner;
 
+import xyz.przemyk.simpleplanes.client.render.PlaneRenderState;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -47,8 +48,8 @@ public class BannerUpgrade extends Upgrade {
     }
 
     @Override
-    public void render(PoseStack matrixStack, MultiBufferSource buffer, int packedLight, float partialTicks) {
-        BannerModel.renderBanner(this, partialTicks, matrixStack, buffer, banner, packedLight);
+    public void render(PlaneRenderState renderState, PoseStack matrixStack, SubmitNodeCollector collector) {
+        BannerModel.renderBanner(this, renderState, matrixStack, collector, banner);
     }
 
     @Override

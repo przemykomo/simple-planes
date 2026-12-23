@@ -1,19 +1,17 @@
 package xyz.przemyk.simpleplanes.client.render.models;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.model.EntityModel;
+import xyz.przemyk.simpleplanes.client.render.PlaneModel;
+import xyz.przemyk.simpleplanes.client.render.PlaneRenderState;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
-import xyz.przemyk.simpleplanes.entities.PlaneEntity;
 
-import static xyz.przemyk.simpleplanes.client.render.PlaneRenderer.getPropellerRotation;
 
-public class PropellerModel extends EntityModel<PlaneEntity> {
+public class PropellerModel extends PlaneModel {
     private final ModelPart IronPropeller;
 
     public PropellerModel(ModelPart root) {
+		super(root);
         this.IronPropeller = root.getChild("IronPropeller");
     }
 
@@ -31,13 +29,11 @@ public class PropellerModel extends EntityModel<PlaneEntity> {
         return LayerDefinition.create(meshdefinition, 32, 32);
     }
 
-    @Override
-    public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
-        IronPropeller.render(poseStack, vertexConsumer, packedLight, packedOverlay);
-    }
 
-    @Override
-    public void setupAnim(PlaneEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-        IronPropeller.zRot = getPropellerRotation(entity, limbSwing);
-    }
+
+	@Override
+	public void setupAnim(PlaneRenderState state) {
+		super.setupAnim(state);
+		IronPropeller.zRot = state.propellerRotation;
+	}
 }

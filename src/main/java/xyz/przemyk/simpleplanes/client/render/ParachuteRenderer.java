@@ -1,22 +1,23 @@
 package xyz.przemyk.simpleplanes.client.render;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.model.data.ModelData;
 import xyz.przemyk.simpleplanes.client.render.models.ParachuteModel;
 import xyz.przemyk.simpleplanes.entities.ParachuteEntity;
 
-public class ParachuteRenderer extends EntityRenderer<ParachuteEntity> {
+public class ParachuteRenderer extends EntityRenderer<ParachuteEntity, ParachuteRenderer.State> {
 
     public static final Identifier TEXTURE = Identifier.fromNamespaceAndPath("minecraft", "textures/block/white_wool.png");
+
+    public static class State extends PlaneRenderState {
+        boolean hasStorageCrate;
+    }
 
     private final ParachuteModel parachuteModel;
 
@@ -26,19 +27,24 @@ public class ParachuteRenderer extends EntityRenderer<ParachuteEntity> {
     }
 
     @Override
-    public Identifier getTextureLocation(ParachuteEntity p_114482_) {
-        return TEXTURE;
+    public State createRenderState() {
+        return new State();
     }
 
     @Override
-    public void render(ParachuteEntity parachuteEntity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packetLight) {
+    public void extractRenderState(ParachuteEntity entity, State state, float partialTicks) {
+        super.extractRenderState(entity, state, partialTicks);
+        state.hasStorageCrate = entity.hasStorageCrate();
+    }
+
+    @Override
+    public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
         poseStack.pushPose();
 
-        if (parachuteEntity.hasStorageCrate()) {
+        if (state.hasStorageCrate) {
             poseStack.pushPose();
             poseStack.translate(-0.5, 0, -0.5);
-            BlockState state = Blocks.BARREL.defaultBlockState();
-            Minecraft.getInstance().getBlockRenderer().renderSingleBlock(state, poseStack, buffer, packetLight, OverlayTexture.NO_OVERLAY, ModelData.EMPTY, null);
+            state.drawBlock(Blocks.BARREL.defaultBlockState(), poseStack, collector);
             poseStack.popPose();
             poseStack.scale(-1.0f, -1.0f, 1.0f);
             poseStack.translate(0, -2.0, 0);
@@ -47,9 +53,8 @@ public class ParachuteRenderer extends EntityRenderer<ParachuteEntity> {
             poseStack.translate(0, -3.0, 0);
         }
 
-        VertexConsumer vertexConsumer = buffer.getBuffer(parachuteModel.renderType(getTextureLocation(parachuteEntity)));
-        parachuteModel.renderToBuffer(poseStack, vertexConsumer, packetLight, OverlayTexture.NO_OVERLAY);
+        state.draw(parachuteModel, poseStack, collector, RenderTypes.entityCutout(TEXTURE));
         poseStack.popPose();
-        super.render(parachuteEntity, entityYaw, partialTicks, poseStack, buffer, packetLight);
+        super.submit(state, poseStack, collector, camera);
     }
 }

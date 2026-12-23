@@ -1,9 +1,10 @@
 package xyz.przemyk.simpleplanes.upgrades.storage;
 
+import xyz.przemyk.simpleplanes.client.render.PlaneRenderState;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -87,7 +88,7 @@ public class ChestUpgrade extends LargeUpgrade {
     }
 
     @Override
-    public void render(PoseStack matrixStack, MultiBufferSource buffer, int packedLight, float partialTicks) {
+    public void render(PlaneRenderState renderState, PoseStack matrixStack, SubmitNodeCollector collector) {
         matrixStack.pushPose();
         EntityType<?> entityType = planeEntity.getType();
 
@@ -95,14 +96,14 @@ public class ChestUpgrade extends LargeUpgrade {
             matrixStack.translate(0, -0.1, -1.4);
         }
 
-        matrixStack.mulPose(Axis.YP.rotationDegrees(180));
+        matrixStack.rotate(Axis.YP.rotationDegrees(180));
 
-        matrixStack.mulPose(Axis.ZP.rotationDegrees(180));
+        matrixStack.rotate(Axis.ZP.rotationDegrees(180));
         matrixStack.translate(-0.4, -1, -1.24);
         matrixStack.scale(0.82f, 0.82f, 0.82f);
 
         BlockState state = chestType instanceof BlockItem ? ((BlockItem) chestType).getBlock().defaultBlockState() : Blocks.CHEST.defaultBlockState();
-        Minecraft.getInstance().getBlockRenderer().renderSingleBlock(state, matrixStack, buffer, packedLight, OverlayTexture.NO_OVERLAY, ModelData.EMPTY, null);
+        renderState.drawBlock(state, matrixStack, collector);
         matrixStack.popPose();
     }
 

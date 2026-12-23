@@ -1,18 +1,16 @@
 package xyz.przemyk.simpleplanes.upgrades.engines.liquid;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.model.EntityModel;
+import xyz.przemyk.simpleplanes.client.render.PlaneModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
-import xyz.przemyk.simpleplanes.entities.PlaneEntity;
 
-public class CargoLiquidEngineModel extends EntityModel<PlaneEntity> {
+public class CargoLiquidEngineModel extends PlaneModel {
 
 	private final ModelPart LiquidEngine;
 
 	public CargoLiquidEngineModel(ModelPart root) {
+		super(root);
 		this.LiquidEngine = root.getChild("LiquidEngine");
 	}
 
@@ -99,11 +97,5 @@ public class CargoLiquidEngineModel extends EntityModel<PlaneEntity> {
 		return LayerDefinition.create(meshdefinition, 256, 256);
 	}
 
-	@Override
-	public void setupAnim(PlaneEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {}
 
-	@Override
-	public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
-		LiquidEngine.render(poseStack, vertexConsumer, packedLight, packedOverlay);
-	}
 }

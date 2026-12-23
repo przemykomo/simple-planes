@@ -1,18 +1,16 @@
 package xyz.przemyk.simpleplanes.upgrades.floating;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.model.EntityModel;
+import xyz.przemyk.simpleplanes.client.render.PlaneModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
-import xyz.przemyk.simpleplanes.entities.PlaneEntity;
 
-public class WoodenCargoFloatingModel extends EntityModel<PlaneEntity> {
+public class WoodenCargoFloatingModel extends PlaneModel {
 
 	private final ModelPart Pontoonswoodensegment;
 
 	public WoodenCargoFloatingModel(ModelPart root) {
+		super(root);
 		this.Pontoonswoodensegment = root.getChild("Pontoonswoodensegment");
 	}
 
@@ -35,11 +33,5 @@ public class WoodenCargoFloatingModel extends EntityModel<PlaneEntity> {
 		return LayerDefinition.create(meshdefinition, 16, 16);
 	}
 
-	@Override
-	public void setupAnim(PlaneEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {}
 
-	@Override
-	public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
-		Pontoonswoodensegment.render(poseStack, vertexConsumer, packedLight, packedOverlay);
-	}
 }
