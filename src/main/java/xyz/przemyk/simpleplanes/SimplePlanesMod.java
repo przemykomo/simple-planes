@@ -56,22 +56,22 @@ public class SimplePlanesMod {
             SimplePlanesUpgrades.registerUpgradeItem(SimplePlanesItems.ELECTRIC_ENGINE.get(), SimplePlanesUpgrades.ELECTRIC_ENGINE.get());
             SimplePlanesUpgrades.registerUpgradeItem(SimplePlanesItems.LIQUID_ENGINE.get(), SimplePlanesUpgrades.LIQUID_ENGINE.get());
 
-            SimplePlanesUpgrades.registerUpgradeItem(Items.WHITE_BANNER, SimplePlanesUpgrades.BANNER.get());
-            SimplePlanesUpgrades.registerUpgradeItem(Items.ORANGE_BANNER, SimplePlanesUpgrades.BANNER.get());
-            SimplePlanesUpgrades.registerUpgradeItem(Items.MAGENTA_BANNER, SimplePlanesUpgrades.BANNER.get());
-            SimplePlanesUpgrades.registerUpgradeItem(Items.LIGHT_BLUE_BANNER, SimplePlanesUpgrades.BANNER.get());
-            SimplePlanesUpgrades.registerUpgradeItem(Items.YELLOW_BANNER, SimplePlanesUpgrades.BANNER.get());
-            SimplePlanesUpgrades.registerUpgradeItem(Items.LIME_BANNER, SimplePlanesUpgrades.BANNER.get());
-            SimplePlanesUpgrades.registerUpgradeItem(Items.PINK_BANNER, SimplePlanesUpgrades.BANNER.get());
-            SimplePlanesUpgrades.registerUpgradeItem(Items.GRAY_BANNER, SimplePlanesUpgrades.BANNER.get());
-            SimplePlanesUpgrades.registerUpgradeItem(Items.LIGHT_GRAY_BANNER, SimplePlanesUpgrades.BANNER.get());
-            SimplePlanesUpgrades.registerUpgradeItem(Items.CYAN_BANNER, SimplePlanesUpgrades.BANNER.get());
-            SimplePlanesUpgrades.registerUpgradeItem(Items.PURPLE_BANNER, SimplePlanesUpgrades.BANNER.get());
-            SimplePlanesUpgrades.registerUpgradeItem(Items.BLUE_BANNER, SimplePlanesUpgrades.BANNER.get());
-            SimplePlanesUpgrades.registerUpgradeItem(Items.BROWN_BANNER, SimplePlanesUpgrades.BANNER.get());
-            SimplePlanesUpgrades.registerUpgradeItem(Items.GREEN_BANNER, SimplePlanesUpgrades.BANNER.get());
-            SimplePlanesUpgrades.registerUpgradeItem(Items.RED_BANNER, SimplePlanesUpgrades.BANNER.get());
-            SimplePlanesUpgrades.registerUpgradeItem(Items.BLACK_BANNER, SimplePlanesUpgrades.BANNER.get());
+            SimplePlanesUpgrades.registerUpgradeItem(Items.BANNER.white(), SimplePlanesUpgrades.BANNER.get());
+            SimplePlanesUpgrades.registerUpgradeItem(Items.BANNER.orange(), SimplePlanesUpgrades.BANNER.get());
+            SimplePlanesUpgrades.registerUpgradeItem(Items.BANNER.magenta(), SimplePlanesUpgrades.BANNER.get());
+            SimplePlanesUpgrades.registerUpgradeItem(Items.BANNER.lightBlue(), SimplePlanesUpgrades.BANNER.get());
+            SimplePlanesUpgrades.registerUpgradeItem(Items.BANNER.yellow(), SimplePlanesUpgrades.BANNER.get());
+            SimplePlanesUpgrades.registerUpgradeItem(Items.BANNER.lime(), SimplePlanesUpgrades.BANNER.get());
+            SimplePlanesUpgrades.registerUpgradeItem(Items.BANNER.pink(), SimplePlanesUpgrades.BANNER.get());
+            SimplePlanesUpgrades.registerUpgradeItem(Items.BANNER.gray(), SimplePlanesUpgrades.BANNER.get());
+            SimplePlanesUpgrades.registerUpgradeItem(Items.BANNER.lightGray(), SimplePlanesUpgrades.BANNER.get());
+            SimplePlanesUpgrades.registerUpgradeItem(Items.BANNER.cyan(), SimplePlanesUpgrades.BANNER.get());
+            SimplePlanesUpgrades.registerUpgradeItem(Items.BANNER.purple(), SimplePlanesUpgrades.BANNER.get());
+            SimplePlanesUpgrades.registerUpgradeItem(Items.BANNER.blue(), SimplePlanesUpgrades.BANNER.get());
+            SimplePlanesUpgrades.registerUpgradeItem(Items.BANNER.brown(), SimplePlanesUpgrades.BANNER.get());
+            SimplePlanesUpgrades.registerUpgradeItem(Items.BANNER.green(), SimplePlanesUpgrades.BANNER.get());
+            SimplePlanesUpgrades.registerUpgradeItem(Items.BANNER.red(), SimplePlanesUpgrades.BANNER.get());
+            SimplePlanesUpgrades.registerUpgradeItem(Items.BANNER.black(), SimplePlanesUpgrades.BANNER.get());
 
             SimplePlanesUpgrades.registerLargeUpgradeItem(Items.CHEST, SimplePlanesUpgrades.CHEST.get());
             SimplePlanesUpgrades.registerLargeUpgradeItem(SimplePlanesItems.SUPPLY_CRATE.get(), SimplePlanesUpgrades.SUPPLY_CRATE.get());

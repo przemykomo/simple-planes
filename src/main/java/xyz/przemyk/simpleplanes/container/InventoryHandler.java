@@ -1,6 +1,7 @@
 package xyz.przemyk.simpleplanes.container;
 
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtOps;
@@ -61,9 +62,8 @@ public class InventoryHandler extends ItemStacksResourceHandler {
     }
 
     public void deserializeNBT(HolderLookup.Provider registries, CompoundTag tag) {
-        for (int slot = 0; slot < size(); slot++) {
-            stacks.set(slot, ItemStack.EMPTY);
-        }
+        // the saved size wins, as it always has: a crate holds more than a new handler
+        setStacks(NonNullList.withSize(tag.getIntOr("Size", size()), ItemStack.EMPTY));
         for (var element : tag.getListOrEmpty("Items")) {
             CompoundTag entry = (CompoundTag) element;
             int slot = entry.getIntOr("Slot", -1);

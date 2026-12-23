@@ -21,7 +21,7 @@ public class BannerUpgrade extends Upgrade {
 
     public BannerUpgrade(PlaneEntity planeEntity) {
         super(SimplePlanesUpgrades.BANNER.get(), planeEntity);
-        banner = Items.WHITE_BANNER.getDefaultInstance();
+        banner = Items.BANNER.white().getDefaultInstance();
         prevRotation = planeEntity.yRotO;
         rotation = planeEntity.yRotO;
     }

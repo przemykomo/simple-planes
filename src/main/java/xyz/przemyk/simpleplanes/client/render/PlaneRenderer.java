@@ -132,7 +132,10 @@ public class PlaneRenderer<T extends PlaneEntity> extends EntityRenderer<T, Plan
     }
 
     public static Identifier getMaterialTexture(PlaneEntity entity) {
-        Block block = entity.getMaterial();
+        return getMaterialTexture(entity.getMaterial());
+    }
+
+    public static Identifier getMaterialTexture(Block block) {
         if (cachedTextures.containsKey(block)) {
             return cachedTextures.get(block);
         }

@@ -1,85 +1,70 @@
 package xyz.przemyk.simpleplanes.client.render;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.ModelResourceLocation;
-import net.minecraft.core.Direction;
+import com.mojang.blaze3d.platform.NativeImage;
+import com.mojang.serialization.MapCodec;
+import net.minecraft.client.color.item.ItemTintSource;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.model.data.ModelData;
+import org.jetbrains.annotations.Nullable;
 import xyz.przemyk.simpleplanes.setup.SimplePlanesComponents;
 
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.HashMap;
 
-public class PlaneItemColors {
+/** Tints a plane item with the average colour of the planks it is made of. */
+public record PlaneItemColors() implements ItemTintSource {
+    public static final MapCodec<PlaneItemColors> CODEC = MapCodec.unit(new PlaneItemColors());
     public static final HashMap<Block, Integer> cachedColors = new HashMap<>();
     public static final int DEFAULT_COLOR = 0xFFB28F55;
 
     public static void clearCache() {
         cachedColors.clear();
+        PlaneRenderer.cachedTextures.clear();
     }
 
-    public static int getColor(ItemStack itemStack, int tintIndex) {
+    @Override
+    public int calculate(ItemStack itemStack, @Nullable ClientLevel level, @Nullable LivingEntity owner) {
         CompoundTag entityTag = itemStack.get(SimplePlanesComponents.ENTITY_TAG);
-        if (tintIndex != 0) {
-            return -1;
+        if (entityTag == null || !entityTag.contains("material")) {
+            return DEFAULT_COLOR;
         }
+        Block block = BuiltInRegistries.BLOCK.getValue(Identifier.parse(entityTag.getStringOr("material", "")));
+        return cachedColors.computeIfAbsent(block, PlaneItemColors::averageColor);
+    }
 
-        if (entityTag != null && entityTag.contains("material")) {
-            Block block = BuiltInRegistries.BLOCK.get(Identifier.parse(entityTag.getStringOr("material", "")));
-            if (block != null) {
-                if (cachedColors.containsKey(block)) {
-                    return cachedColors.get(block);
+    private static int averageColor(Block block) {
+        Identifier texture = PlaneRenderer.getMaterialTexture(block);
+        try (InputStream in = net.minecraft.client.Minecraft.getInstance().getResourceManager().open(texture);
+             NativeImage image = NativeImage.read(in)) {
+            int red = 0;
+            int green = 0;
+            int blue = 0;
+            for (int x = 0; x < 16; x++) {
+                for (int y = 0; y < 16; y++) {
+                    int argb = image.getPixel(x, y);
+                    red += argb >> 16 & 0xff;
+                    green += argb >> 8 & 0xff;
+                    blue += argb & 0xff;
                 }
-
-                try {
-                    TextureAtlasSprite sprite = Minecraft.getInstance().getModelManager()
-                        .getModel(new ModelResourceLocation(BuiltInRegistries.BLOCK.getKey(block), "inventory"))
-                        .getQuads(null, Direction.SOUTH, RandomSource.create(), ModelData.EMPTY, null).getFirst().getSprite();
-
-                    int g = 0;
-                    int b = 0;
-                    int a = 0;
-
-                    for (int x = 0; x < 16; x++) {
-                        for (int y = 0; y < 16; y++) {
-                            int pixelRGBA = sprite.getPixelRGBA(0, x, y);
-
-                            g += (pixelRGBA & 0x00ff0000) >>> 16;
-                            b += (pixelRGBA & 0x0000ff00) >>> 8;
-                            a += (pixelRGBA & 0x000000ff);
-                        }
-                    }
-
-                    g /= 256;
-                    b /= 256;
-                    a /= 256;
-                    g = (int) Math.min(255, g * 1.1);
-                    b = (int) Math.min(255, b * 1.1);
-                    a = (int) Math.min(255, a * 1.1);
-
-                    int redo = g | b << 8 | a << 16;
-
-                    if (redo < 0) {
-                        redo = 0xffffff - redo;
-                    }
-
-                    redo |= 0xff000000;
-
-                    cachedColors.put(block, redo);
-                    return redo;
-
-                } catch (IndexOutOfBoundsException | IllegalArgumentException exception) {
-                    cachedColors.put(block, DEFAULT_COLOR);
-                    return DEFAULT_COLOR;
-                }
-
             }
+            return 0xff000000 | brighten(red) << 16 | brighten(green) << 8 | brighten(blue);
+        } catch (IOException | IllegalArgumentException | IllegalStateException exception) {
+            return DEFAULT_COLOR;
         }
-        return DEFAULT_COLOR;
+    }
+
+    private static int brighten(int sum) {
+        return (int) Math.min(255, sum / 256 * 1.1);
+    }
+
+    @Override
+    public MapCodec<PlaneItemColors> type() {
+        return CODEC;
     }
 }

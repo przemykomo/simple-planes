@@ -17,9 +17,7 @@ public class StorageScreen extends AbstractContainerScreen<StorageContainer> {
     public final int textureYSize;
 
     public StorageScreen(StorageContainer screenContainer, Inventory inv, Component titleIn) {
-        super(screenContainer, inv, titleIn);
-        imageHeight = IronChestsCompat.getYSize(screenContainer.chestType);
-        imageWidth = IronChestsCompat.getXSize(screenContainer.chestType);
+        super(screenContainer, inv, titleIn, IronChestsCompat.getXSize(screenContainer.chestType), IronChestsCompat.getYSize(screenContainer.chestType));
         inventoryLabelY = imageHeight - 94;
         texture = IronChestsCompat.getGuiTexture(screenContainer.chestType);
         textureYSize = IronChestsCompat.getTextureYSize(screenContainer.chestType);
@@ -29,20 +27,21 @@ public class StorageScreen extends AbstractContainerScreen<StorageContainer> {
     protected void init() {
         super.init();
         addRenderableWidget(new ImageButton(leftPos + 3, topPos + 54, 10, 15, PlaneInventoryScreen.LEFT_BUTTON_SPRITES,
-                button -> PacketDistributor.sendToServer(new CyclePlaneInventoryPacket(CyclePlaneInventoryPacket.Direction.LEFT))));
+                button -> net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new CyclePlaneInventoryPacket(CyclePlaneInventoryPacket.Direction.LEFT))));
         addRenderableWidget(new ImageButton(leftPos + imageWidth - 13, topPos + 54, 10, 15, PlaneInventoryScreen.RIGHT_BUTTON_SPRITES,
-                button -> PacketDistributor.sendToServer(new CyclePlaneInventoryPacket(CyclePlaneInventoryPacket.Direction.RIGHT))));
+                button -> net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new CyclePlaneInventoryPacket(CyclePlaneInventoryPacket.Direction.RIGHT))));
 
     }
 
     @Override
-    public void render(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-        super.render(guiGraphics, mouseX, mouseY, partialTicks);
-        renderTooltip(guiGraphics, mouseX, mouseY);
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+        extractTooltip(guiGraphics, mouseX, mouseY);
     }
 
     @Override
-    protected void renderBg(GuiGraphicsExtractor guiGraphics, float partialTicks, int mouseX, int mouseY) {
+    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+        super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
         guiGraphics.blit(texture, x, y, 0.0F, 0.0F, imageWidth, imageHeight, 256, textureYSize);

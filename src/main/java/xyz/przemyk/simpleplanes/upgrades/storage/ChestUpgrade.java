@@ -1,5 +1,6 @@
 package xyz.przemyk.simpleplanes.upgrades.storage;
 
+import net.minecraft.server.level.ServerLevel;
 import xyz.przemyk.simpleplanes.client.render.PlaneRenderState;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -58,7 +59,7 @@ public class ChestUpgrade extends LargeUpgrade {
     @Override
     public void deserializeNBT(CompoundTag nbt) {
         itemStackHandler.deserializeNBT(planeEntity.registryAccess(), nbt);
-        Item item = BuiltInRegistries.ITEM.get(Identifier.parse(nbt.getStringOr("ChestType", "")));
+        Item item = BuiltInRegistries.ITEM.getValue(Identifier.parse(nbt.getStringOr("ChestType", "")));
         chestType = item == null ? Items.CHEST : item;
     }
 
@@ -77,7 +78,7 @@ public class ChestUpgrade extends LargeUpgrade {
         for (int i = 0; i < itemStackHandler.getSlots(); i++) {
             ItemStack itemStack = itemStackHandler.getStackInSlot(i);
             if (!itemStack.isEmpty()) {
-                planeEntity.spawnAtLocation(itemStack);
+                planeEntity.spawnAtLocation((ServerLevel) level(), itemStack);
             }
         }
     }

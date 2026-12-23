@@ -1,5 +1,10 @@
 package xyz.przemyk.simpleplanes.entities;
 
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.damagesource.DamageSource;
+import com.mojang.serialization.MapCodec;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -60,9 +65,9 @@ public class ParachuteEntity extends Entity {
         Entity passenger = getControllingPassenger();
         // Can't use onGround since it detects plane collisions too.
         if ((passenger == null && !hasStorageCrate()) || !level().getBlockState(new BlockPos((int) getX(), (int) getY() - 1, (int) getZ())).canBeReplaced()) {
-            kill();
-            spawnAtLocation(SimplePlanesItems.PARACHUTE_ITEM.get());
-            if (hasStorageCrate() && !level().isClientSide) {
+            kill((ServerLevel) level());
+            spawnAtLocation((ServerLevel) level(), SimplePlanesItems.PARACHUTE_ITEM.get());
+            if (hasStorageCrate() && !level().isClientSide()) {
                 BlockPos.MutableBlockPos mutableBlockPos = new BlockPos.MutableBlockPos(getBlockX(), getBlockY(), getBlockZ());
                 for (int i = 0; i < 50; i++) {
                     BlockState blockState = level().getBlockState(mutableBlockPos);
@@ -89,7 +94,7 @@ public class ParachuteEntity extends Entity {
                 for (int i = 0; i < itemStackHandler.getSlots(); i++) {
                     ItemStack itemStack = itemStackHandler.getStackInSlot(i);
                     if (!itemStack.isEmpty()) {
-                        spawnAtLocation(itemStack);
+                        spawnAtLocation((ServerLevel) level(), itemStack);
                     }
                 }
             }
@@ -120,7 +125,8 @@ public class ParachuteEntity extends Entity {
     }
 
     @Override
-    protected void readAdditionalSaveData(CompoundTag compoundTag) {
+    protected void readAdditionalSaveData(ValueInput input) {
+        CompoundTag compoundTag = input.read(MapCodec.assumeMapUnsafe(CompoundTag.CODEC)).orElseGet(CompoundTag::new);
         entityData.set(HAS_STORAGE_CRATE, compoundTag.getBooleanOr("has_storage_crate", false));
         if (hasStorageCrate()) {
             itemStackHandler = new InventoryHandler();
@@ -129,10 +135,17 @@ public class ParachuteEntity extends Entity {
     }
 
     @Override
-    protected void addAdditionalSaveData(CompoundTag compoundTag) {
+    protected void addAdditionalSaveData(ValueOutput output) {
+        CompoundTag compoundTag = new CompoundTag();
         compoundTag.putBoolean("has_storage_crate", hasStorageCrate());
         if (hasStorageCrate()) {
             compoundTag.put("items", itemStackHandler.serializeNBT(level().registryAccess()));
         }
+        output.store(MapCodec.assumeMapUnsafe(CompoundTag.CODEC), compoundTag);
+    }
+
+    @Override
+    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+        return false;
     }
 }

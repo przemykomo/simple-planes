@@ -1,5 +1,6 @@
 package xyz.przemyk.simpleplanes.client.gui;
 
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.WidgetSprites;
@@ -33,23 +34,24 @@ public class PlaneInventoryScreen extends AbstractContainerScreen<PlaneInventory
     protected void init() {
         super.init();
         addRenderableWidget(new ImageButton(leftPos + 8, topPos + 54, 10, 15, LEFT_BUTTON_SPRITES,
-                button -> PacketDistributor.sendToServer(new CyclePlaneInventoryPacket(CyclePlaneInventoryPacket.Direction.LEFT))));
+                button -> net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new CyclePlaneInventoryPacket(CyclePlaneInventoryPacket.Direction.LEFT))));
     }
 
     @Override
-    public void render(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-        super.render(guiGraphics, mouseX, mouseY, partialTicks);
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
         if (menu.planeEntity != null) {
             for (Upgrade upgrade : menu.planeEntity.upgrades.values()) {
                 upgrade.renderScreen(guiGraphics, mouseX, mouseY, partialTicks, this);
             }
         }
-        renderTooltip(guiGraphics, mouseX, mouseY);
+        extractTooltip(guiGraphics, mouseX, mouseY);
     }
 
     @Override
-    protected void renderBg(GuiGraphicsExtractor guiGraphics, float partialTicks, int x, int y) {
-        guiGraphics.blit(GUI, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight);
+    public void extractBackground(GuiGraphicsExtractor guiGraphics, int x, int y, float partialTicks) {
+        super.extractBackground(guiGraphics, x, y, partialTicks);
+        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, GUI, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
 
         if (menu.planeEntity != null) {
             for (Upgrade upgrade : menu.planeEntity.upgrades.values()) {
@@ -61,10 +63,4 @@ public class PlaneInventoryScreen extends AbstractContainerScreen<PlaneInventory
     @Override
     public boolean isHovering(int p_97768_, int p_97769_, int p_97770_, int p_97771_, double p_97772_, double p_97773_) {
         return super.isHovering(p_97768_, p_97769_, p_97770_, p_97771_, p_97772_, p_97773_);
-    }
-
-    @Override
-    public void renderTooltip(GuiGraphicsExtractor p_283594_, int p_282171_, int p_281909_) {
-        super.renderTooltip(p_283594_, p_282171_, p_281909_);
-    }
-}
+    }}

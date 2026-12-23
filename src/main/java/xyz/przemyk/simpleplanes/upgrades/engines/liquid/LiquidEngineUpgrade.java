@@ -1,5 +1,7 @@
 package xyz.przemyk.simpleplanes.upgrades.engines.liquid;
 
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.server.level.ServerLevel;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
@@ -46,7 +48,7 @@ public class LiquidEngineUpgrade extends EngineUpgrade {
 
     @Override
     public void tick() {
-        if (!planeEntity.level().isClientSide) {
+        if (!planeEntity.level().isClientSide()) {
             if (burnTime > 0) {
                 burnTime -= planeEntity.getFuelCost();
                 updateClient();
@@ -79,8 +81,8 @@ public class LiquidEngineUpgrade extends EngineUpgrade {
 
     @Override
     public void onRemoved() {
-        planeEntity.spawnAtLocation(itemStackHandler.getStackInSlot(0));
-        planeEntity.spawnAtLocation(itemStackHandler.getStackInSlot(1));
+        planeEntity.spawnAtLocation((ServerLevel) level(), itemStackHandler.getStackInSlot(0));
+        planeEntity.spawnAtLocation((ServerLevel) level(), itemStackHandler.getStackInSlot(1));
     }
 
     @Override
@@ -146,13 +148,13 @@ public class LiquidEngineUpgrade extends EngineUpgrade {
     public void renderScreen(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks, PlaneInventoryScreen planeInventoryScreen) {
         if (planeInventoryScreen.isHovering(153, 7 + 18 + 2, 16, 32, mouseX, mouseY)) {
             FluidStack fluidStack = fluidTank.getFluid();
-            guiGraphics.renderTooltip(planeInventoryScreen.getMinecraft().font, Component.translatable(SimplePlanesMod.MODID + ".gui.fluid", fluidStack.getHoverName(), fluidStack.getAmount()), mouseX, mouseY);
+            guiGraphics.setTooltipForNextFrame(planeInventoryScreen.getMinecraft().font, Component.translatable(SimplePlanesMod.MODID + ".gui.fluid", fluidStack.getHoverName(), fluidStack.getAmount()), mouseX, mouseY);
         }
     }
 
     @Override
     public void renderScreenBg(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks, PlaneInventoryScreen screen) {
-        guiGraphics.blit(PlaneInventoryScreen.GUI, screen.getLeftPos() + 151, screen.getTopPos() + 7, 176, 72, 18, 72);
+        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, PlaneInventoryScreen.GUI, screen.getLeftPos() + 151, screen.getTopPos() + 7, 176, 72, 18, 72, 256, 256);
         FluidStack fluidStack = fluidTank.getFluid();
         int height = 36;
         int width = 18;
@@ -162,7 +164,7 @@ public class LiquidEngineUpgrade extends EngineUpgrade {
         if (!fluidStack.isEmpty()) {
             ClientUtil.renderLiquidEngineFluid(guiGraphics, screen, fluidStack, height, width, fluidHeight);
         }
-        guiGraphics.blit(PlaneInventoryScreen.GUI, screen.getLeftPos() + 154, screen.getTopPos() + 28, 194, 72, 12, 30);
+        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, PlaneInventoryScreen.GUI, screen.getLeftPos() + 154, screen.getTopPos() + 28, 194, 72, 12, 30, 256, 256);
     }
 
 }

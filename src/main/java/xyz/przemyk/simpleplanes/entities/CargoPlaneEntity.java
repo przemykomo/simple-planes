@@ -50,7 +50,7 @@ public class CargoPlaneEntity extends PlaneEntity {
 
         List<Entity> list = level().getEntities(this, getBoundingBox().inflate(0.2F, -0.01F, 0.2F), EntitySelector.pushableBy(this));
         for (Entity entity : list) {
-            if (!level().isClientSide && !(getControllingPassenger() instanceof Player) &&
+            if (!level().isClientSide() && !(getControllingPassenger() instanceof Player) &&
                     !entity.hasPassenger(this) &&
                     !entity.isPassenger() && entity instanceof LivingEntity && !(entity instanceof Player)) {
                 entity.startRiding(this);
@@ -94,7 +94,7 @@ public class CargoPlaneEntity extends PlaneEntity {
 
     @Override
     protected void addUpgrade(Player playerEntity, ItemStack itemStack, Upgrade upgrade) {
-        if (!level().isClientSide) {
+        if (!level().isClientSide()) {
             upgrade.onApply(itemStack);
             if (!playerEntity.isCreative()) {
                 itemStack.shrink(1);
@@ -124,7 +124,7 @@ public class CargoPlaneEntity extends PlaneEntity {
     }
 
     public void readNewCargoUpgradePacket(Identifier upgradeID, ByteBuf packetBuffer) {
-        UpgradeType upgradeType = SimplePlanesRegistries.UPGRADE_TYPE.get(upgradeID);
+        UpgradeType upgradeType = SimplePlanesRegistries.UPGRADE_TYPE.getValue(upgradeID);
         Upgrade upgrade = upgradeType.instanceSupplier.apply(this);
         if (upgrade instanceof LargeUpgrade largeUpgrade) {
             largeUpgrades.add(largeUpgrade);
@@ -140,8 +140,8 @@ public class CargoPlaneEntity extends PlaneEntity {
                 if (upgrade.removed) {
                     largeUpgrades.remove(upgrade);
                 }
-                if (level().isClientSide) {
-                    PacketDistributor.sendToServer(new DropPayloadPacket());
+                if (level().isClientSide()) {
+                    net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new DropPayloadPacket());
                 }
                 break;
             }
@@ -153,7 +153,7 @@ public class CargoPlaneEntity extends PlaneEntity {
         upgrade.onRemoved();
         upgrade.removed = true;
 
-        if (!level().isClientSide) {
+        if (!level().isClientSide()) {
             PacketDistributor.sendToPlayersTrackingEntity(this, new CargoUpgradeRemovedPacket((byte) index, getId()));
         }
     }
@@ -235,15 +235,15 @@ public class CargoPlaneEntity extends PlaneEntity {
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag compound) {
-        super.readAdditionalSaveData(compound);
+    public void readPlane(CompoundTag compound) {
+        super.readPlane(compound);
 
         if (compound.contains("large_upgrades")) {
-            ListTag listTag = compound.getList("large_upgrades", CompoundTag.TAG_COMPOUND);
+            ListTag listTag = compound.getListOrEmpty("large_upgrades");
             largeUpgrades.clear();
             for (int i = 0; i < listTag.size(); i++) {
-                CompoundTag compoundTag = listTag.getCompound(i);
-                UpgradeType upgradeType = SimplePlanesRegistries.UPGRADE_TYPE.get(Identifier.parse(compoundTag.getStringOr("id", "")));
+                CompoundTag compoundTag = listTag.getCompoundOrEmpty(i);
+                UpgradeType upgradeType = SimplePlanesRegistries.UPGRADE_TYPE.getValue(Identifier.parse(compoundTag.getStringOr("id", "")));
                 if (upgradeType != null) {
                     Upgrade upgrade = upgradeType.instanceSupplier.apply(this);
                     if (upgrade instanceof LargeUpgrade largeUpgrade) {
@@ -256,8 +256,8 @@ public class CargoPlaneEntity extends PlaneEntity {
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag compound) {
-        super.addAdditionalSaveData(compound);
+    public void writePlane(CompoundTag compound) {
+        super.writePlane(compound);
 
         ListTag listTag = new ListTag();
         for (LargeUpgrade upgrade : largeUpgrades) {
@@ -287,7 +287,7 @@ public class CargoPlaneEntity extends PlaneEntity {
         int largeUpgradesSize = additionalData.readVarInt();
         for (int i = 0; i < largeUpgradesSize; i++) {
             Identifier upgradeID = additionalData.readIdentifier();
-            UpgradeType upgradeType = SimplePlanesRegistries.UPGRADE_TYPE.get(upgradeID);
+            UpgradeType upgradeType = SimplePlanesRegistries.UPGRADE_TYPE.getValue(upgradeID);
             Upgrade upgrade = upgradeType.instanceSupplier.apply(this);
             largeUpgrades.add((LargeUpgrade) upgrade);
             upgrade.readPacket(additionalData);

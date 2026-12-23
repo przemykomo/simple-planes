@@ -1,5 +1,6 @@
 package xyz.przemyk.simpleplanes.items;
 
+import net.minecraft.world.InteractionResult;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -44,14 +45,14 @@ public class PlaneItem extends Item {
 
         if (entityTag != null) {
             if (entityTag.contains("material")) {
-                Block block = BuiltInRegistries.BLOCK.get(Identifier.parse(entityTag.getStringOr("material", "")));
+                Block block = BuiltInRegistries.BLOCK.getValue(Identifier.parse(entityTag.getStringOr("material", "")));
                 if (block != null) {
                     pTooltipComponents.add(Component.translatable(SimplePlanesMod.MODID + ".material").append(block.getName()));
                 }
             }
             if (entityTag.contains("upgrades")) {
                 CompoundTag upgradesNBT = entityTag.getCompoundOrEmpty("upgrades");
-                for (String key : upgradesNBT.getAllKeys()) {
+                for (String key : upgradesNBT.keySet()) {
                     CompoundTag upgradeNbt = upgradesNBT.getCompoundOrEmpty(key);
                     Identifier resourceLocation = Identifier.parse(key);
                     if (upgradeNbt.contains("desc")) {
@@ -85,7 +86,7 @@ public class PlaneItem extends Item {
             }
 
             if (hitResult.getType() == HitResult.Type.BLOCK) {
-                PlaneEntity planeEntity = planeEntityType.get().create(worldIn);
+                PlaneEntity planeEntity = planeEntityType.get().create(worldIn, net.minecraft.world.entity.EntitySpawnReason.SPAWN_ITEM_USE);
 
                 planeEntity.setPos(hitResult.getLocation().x(), hitResult.getLocation().y(), hitResult.getLocation().z());
                 planeEntity.setYRot(playerIn.getYRot());
@@ -96,12 +97,12 @@ public class PlaneItem extends Item {
                 }
                 CompoundTag entityTag = itemstack.get(SimplePlanesComponents.ENTITY_TAG);
                 if (entityTag != null) {
-                    planeEntity.readAdditionalSaveData(entityTag);
+                    planeEntity.readPlane(entityTag);
                 }
                 if (!worldIn.noCollision(planeEntity, planeEntity.getBoundingBox().inflate(-0.1D))) {
                     return InteractionResult.FAIL;
                 } else {
-                    if (!worldIn.isClientSide) {
+                    if (!worldIn.isClientSide()) {
                         worldIn.addFreshEntity(planeEntity);
                         if (!playerIn.getAbilities().instabuild) {
                             itemstack.shrink(1);

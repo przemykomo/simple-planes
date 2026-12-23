@@ -1,5 +1,6 @@
 package xyz.przemyk.simpleplanes.upgrades.supplycrate;
 
+import net.minecraft.server.level.ServerLevel;
 import xyz.przemyk.simpleplanes.client.render.PlaneRenderState;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -83,7 +84,7 @@ public class SupplyCrateUpgrade extends LargeUpgrade {
         for (int i = 0; i < itemStackHandler.getSlots(); i++) {
             ItemStack itemStack = itemStackHandler.getStackInSlot(i);
             if (!itemStack.isEmpty()) {
-                planeEntity.spawnAtLocation(itemStack);
+                planeEntity.spawnAtLocation((ServerLevel) level(), itemStack);
             }
         }
     }

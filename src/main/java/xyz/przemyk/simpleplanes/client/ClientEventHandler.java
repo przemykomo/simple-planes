@@ -97,15 +97,15 @@ public class ClientEventHandler {
                 }
 
                 if (mc.screen == null && mc.getOverlay() == null && openPlaneInventoryKey.consumeClick()) {
-                    PacketDistributor.sendToServer(new OpenPlaneInventoryPacket());
+                    net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new OpenPlaneInventoryPacket());
                 } else if (dropPayloadKey.consumeClick()) {
                     planeEntity.dropPayload();
                 }
 
                 if (throttleUp.consumeClick()) {
-                    PacketDistributor.sendToServer(new ChangeThrottlePacket(ChangeThrottlePacket.Direction.UP));
+                    net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new ChangeThrottlePacket(ChangeThrottlePacket.Direction.UP));
                 } else if (throttleDown.consumeClick()) {
-                    PacketDistributor.sendToServer(new ChangeThrottlePacket(ChangeThrottlePacket.Direction.DOWN));
+                    net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new ChangeThrottlePacket(ChangeThrottlePacket.Direction.DOWN));
                 }
 
                 boolean isMoveHeliUp = moveHeliUpKey.isDown();
@@ -115,15 +115,15 @@ public class ClientEventHandler {
                 boolean isYawLeft = yawLeft.isDown();
 
                 if (isMoveHeliUp != oldMoveHeliUpState) {
-                    PacketDistributor.sendToServer(new MoveHeliUpPacket(isMoveHeliUp));
+                    net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new MoveHeliUpPacket(isMoveHeliUp));
                 }
 
                 if (isPitchUp != oldPitchUpState || isPitchDown != oldPitchDownState) {
-                    PacketDistributor.sendToServer(new PitchPacket((byte) Boolean.compare(isPitchUp, isPitchDown)));
+                    net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new PitchPacket((byte) Boolean.compare(isPitchUp, isPitchDown)));
                 }
 
                 if (isYawRight != oldYawRightState || isYawLeft != oldYawLeftState) {
-                    PacketDistributor.sendToServer(new YawPacket((byte) Boolean.compare(isYawRight, isYawLeft)));
+                    net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new YawPacket((byte) Boolean.compare(isYawRight, isYawLeft)));
                 }
 
                 oldMoveHeliUpState = isMoveHeliUp;

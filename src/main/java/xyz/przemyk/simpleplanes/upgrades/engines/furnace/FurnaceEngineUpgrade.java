@@ -1,5 +1,7 @@
 package xyz.przemyk.simpleplanes.upgrades.engines.furnace;
 
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.nbt.CompoundTag;
@@ -40,12 +42,12 @@ public class FurnaceEngineUpgrade extends EngineUpgrade {
             updateClient();
         } else if (planeEntity.getThrottle() > 0) {
             ItemStack itemStack = itemStackHandler.getStackInSlot(0);
-            int itemBurnTime = itemStack.getBurnTime(RecipeType.SMELTING);
+            int itemBurnTime = planeEntity.level().fuelValues().burnDuration(itemStack);
             if (itemBurnTime > 0) {
                 burnTimeTotal = itemBurnTime;
                 burnTime = itemBurnTime;
-                if (itemStack.hasCraftingRemainingItem()) {
-                    itemStackHandler.setStackInSlot(0, itemStack.getCraftingRemainingItem());
+                if (itemStack.getItem().getCraftingRemainder(itemStack) != null) {
+                    itemStackHandler.setStackInSlot(0, itemStack.getItem().getCraftingRemainder(itemStack).create());
                 } else {
                     itemStackHandler.extractItem(0, 1, false);
                 }
@@ -101,7 +103,7 @@ public class FurnaceEngineUpgrade extends EngineUpgrade {
 
     @Override
     public void onRemoved() {
-        planeEntity.spawnAtLocation(itemStackHandler.getStackInSlot(0));
+        planeEntity.spawnAtLocation((ServerLevel) planeEntity.level(), itemStackHandler.getStackInSlot(0));
     }
 
     @Override
@@ -114,9 +116,9 @@ public class FurnaceEngineUpgrade extends EngineUpgrade {
         int i = scaledWidth / 2;
         Minecraft mc = Minecraft.getInstance();
         if (side == HumanoidArm.LEFT) {
-            guiGraphics.blit(ModBusClientEventHandler.HUD_TEXTURE, i - 91 - 29, scaledHeight - 40, 0, 44, 22, 40);
+            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, ModBusClientEventHandler.HUD_TEXTURE, i - 91 - 29, scaledHeight - 40, 0, 44, 22, 40, 256, 256);
         } else {
-            guiGraphics.blit(ModBusClientEventHandler.HUD_TEXTURE, i + 91, scaledHeight - 40, 0, 44, 22, 40);
+            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, ModBusClientEventHandler.HUD_TEXTURE, i + 91, scaledHeight - 40, 0, 44, 22, 40, 256, 256);
         }
 
         if (burnTime > 0) {
@@ -124,10 +126,10 @@ public class FurnaceEngineUpgrade extends EngineUpgrade {
             int burnLeftScaled = burnTime * 13 / burnTimeTotal2;
             if (side == HumanoidArm.LEFT) {
                 // render on left side
-                guiGraphics.blit(ModBusClientEventHandler.HUD_TEXTURE, i - 91 - 29 + 4, scaledHeight - 40 + 16 - burnLeftScaled, 22, 56 - burnLeftScaled, 14, burnLeftScaled + 1);
+                guiGraphics.blit(RenderPipelines.GUI_TEXTURED, ModBusClientEventHandler.HUD_TEXTURE, i - 91 - 29 + 4, scaledHeight - 40 + 16 - burnLeftScaled, 22, 56 - burnLeftScaled, 14, burnLeftScaled + 1, 256, 256);
             } else {
                 // render on right side
-                guiGraphics.blit(ModBusClientEventHandler.HUD_TEXTURE, i + 91 + 4, scaledHeight - 40 + 16 - burnLeftScaled, 22, 56 - burnLeftScaled, 14, burnLeftScaled + 1);
+                guiGraphics.blit(RenderPipelines.GUI_TEXTURED, ModBusClientEventHandler.HUD_TEXTURE, i + 91 + 4, scaledHeight - 40 + 16 - burnLeftScaled, 22, 56 - burnLeftScaled, 14, burnLeftScaled + 1, 256, 256);
             }
         }
 
@@ -135,11 +137,11 @@ public class FurnaceEngineUpgrade extends EngineUpgrade {
         if (!fuelStack.isEmpty()) {
             int i2 = scaledHeight - 16 - 3;
             if (side == HumanoidArm.LEFT) {
-                guiGraphics.renderItem(fuelStack, i - 91 - 26, i2);
-                guiGraphics.renderItemDecorations(mc.font, fuelStack, i - 91 - 26, i2);
+                guiGraphics.item(fuelStack, i - 91 - 26, i2);
+                guiGraphics.itemDecorations(mc.font, fuelStack, i - 91 - 26, i2);
             } else {
-                guiGraphics.renderItem(fuelStack, i + 91 + 3, i2);
-                guiGraphics.renderItemDecorations(mc.font, fuelStack, i + 91 + 3, i2);
+                guiGraphics.item(fuelStack, i + 91 + 3, i2);
+                guiGraphics.itemDecorations(mc.font, fuelStack, i + 91 + 3, i2);
             }
         }
     }
@@ -151,11 +153,11 @@ public class FurnaceEngineUpgrade extends EngineUpgrade {
 
     @Override
     public void renderScreenBg(GuiGraphicsExtractor guiGraphics, int x, int y, float partialTicks, PlaneInventoryScreen screen) {
-        guiGraphics.blit(PlaneInventoryScreen.GUI, screen.getLeftPos() + 151, screen.getTopPos() + 44, 208, 0, 18, 35);
+        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, PlaneInventoryScreen.GUI, screen.getLeftPos() + 151, screen.getTopPos() + 44, 208, 0, 18, 35, 256, 256);
 
         if (burnTime > 0) {
             int burnLeftScaled = burnTime * 13 / (burnTimeTotal == 0 ? 200 : burnTimeTotal);
-            guiGraphics.blit(PlaneInventoryScreen.GUI, screen.getLeftPos() + 152, screen.getTopPos() + 57 - burnLeftScaled, 208, 47 - burnLeftScaled, 14, burnLeftScaled + 1);
+            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, PlaneInventoryScreen.GUI, screen.getLeftPos() + 152, screen.getTopPos() + 57 - burnLeftScaled, 208, 47 - burnLeftScaled, 14, burnLeftScaled + 1, 256, 256);
         }
     }
 }

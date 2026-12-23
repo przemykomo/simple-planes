@@ -1,0 +1,11 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "simpleplanes:item/helicopter",
+    "tints": [
+      {
+        "type": "simpleplanes:plane_material"
+      }
+    ]
+  }
+}

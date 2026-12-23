@@ -1,5 +1,6 @@
 package xyz.przemyk.simpleplanes.upgrades.shooter;
 
+import net.minecraft.client.renderer.RenderPipelines;
 import xyz.przemyk.simpleplanes.container.slots.HandlerSlot;
 import net.minecraft.util.Util;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -139,7 +140,7 @@ public class ShooterUpgrade extends Upgrade {
 
     @Override
     public void onRemoved() {
-        planeEntity.spawnAtLocation(itemStackHandler.getStackInSlot(0));
+        planeEntity.spawnAtLocation((ServerLevel) level(), itemStackHandler.getStackInSlot(0));
     }
 
     @Override
@@ -154,6 +155,6 @@ public class ShooterUpgrade extends Upgrade {
 
     @Override
     public void renderScreenBg(GuiGraphicsExtractor guiGraphics, int x, int y, float partialTicks, PlaneInventoryScreen screen) {
-        guiGraphics.blit(PlaneInventoryScreen.GUI, screen.getLeftPos() + 133, screen.getTopPos() + 61, 226, 0, 18, 18);
+        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, PlaneInventoryScreen.GUI, screen.getLeftPos() + 133, screen.getTopPos() + 61, 226, 0, 18, 18, 256, 256);
     }
 }

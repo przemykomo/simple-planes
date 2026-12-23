@@ -43,7 +43,7 @@ import xyz.przemyk.simpleplanes.upgrades.solarpanel.CargoSolarPanelModel;
 import xyz.przemyk.simpleplanes.upgrades.solarpanel.LargeSolarPanelModel;
 import xyz.przemyk.simpleplanes.upgrades.solarpanel.SolarPanelModel;
 
-@EventBusSubscriber(value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(value = Dist.CLIENT)
 public class PlanesModelLayers {
     public static final ModelLayerLocation PLANE_LAYER = new ModelLayerLocation(Identifier.fromNamespaceAndPath(SimplePlanesMod.MODID, "plane"), "main");
     public static final ModelLayerLocation PLANE_METAL_LAYER = new ModelLayerLocation(Identifier.fromNamespaceAndPath(SimplePlanesMod.MODID, "plane"), "metal");

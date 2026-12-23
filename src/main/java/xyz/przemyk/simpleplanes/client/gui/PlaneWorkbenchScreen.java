@@ -1,5 +1,6 @@
 package xyz.przemyk.simpleplanes.client.gui;
 
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -23,22 +24,23 @@ public class PlaneWorkbenchScreen extends AbstractContainerScreen<PlaneWorkbench
     protected void init() {
         super.init();
         addRenderableWidget(new ImageButton(leftPos + 122, topPos + 47, 10, 15, PlaneInventoryScreen.LEFT_BUTTON_SPRITES,
-                button -> PacketDistributor.sendToServer(new CycleItemsPacket(CycleItemsPacket.Direction.CRAFTING_LEFT))));
+                button -> net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new CycleItemsPacket(CycleItemsPacket.Direction.CRAFTING_LEFT))));
 
         addRenderableWidget(new ImageButton(leftPos + 152, topPos + 47, 10, 15, PlaneInventoryScreen.RIGHT_BUTTON_SPRITES,
-                button -> PacketDistributor.sendToServer(new CycleItemsPacket(CycleItemsPacket.Direction.CRAFTING_RIGHT))));
+                button -> net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new CycleItemsPacket(CycleItemsPacket.Direction.CRAFTING_RIGHT))));
     }
 
     @Override
-    public void render(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-        super.render(guiGraphics, mouseX, mouseY, partialTicks);
-        renderTooltip(guiGraphics, mouseX, mouseY);
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+        extractTooltip(guiGraphics, mouseX, mouseY);
     }
 
     @Override
-    protected void renderBg(GuiGraphicsExtractor guiGraphics, float partialTicks, int x, int y) {
+    public void extractBackground(GuiGraphicsExtractor guiGraphics, int x, int y, float partialTicks) {
+        super.extractBackground(guiGraphics, x, y, partialTicks);
         int i = this.leftPos;
         int j = (this.height - this.imageHeight) / 2;
-        guiGraphics.blit(GUI, i, j, 0, 0, this.imageWidth, this.imageHeight);
+        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, GUI, i, j, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
     }
 }

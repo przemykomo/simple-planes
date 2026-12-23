@@ -1,5 +1,8 @@
 package xyz.przemyk.simpleplanes.entities;
 
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
+import com.mojang.serialization.MapCodec;
 import com.mojang.math.Axis;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.BlockPos;
@@ -38,7 +41,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.dimension.DimensionType;
-import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.BaseCapability;
 import net.neoforged.neoforge.common.NeoForgeMod;
@@ -77,7 +79,7 @@ public class PlaneEntity extends Entity implements IEntityWithComplexSpawn {
     public static final EntityDataAccessor<String> MATERIAL = SynchedEntityData.defineId(PlaneEntity.class, EntityDataSerializers.STRING);
     public static final EntityDataAccessor<Integer> TIME_SINCE_HIT = SynchedEntityData.defineId(PlaneEntity.class, EntityDataSerializers.INT);
     public static final EntityDataAccessor<Float> DAMAGE_TAKEN = SynchedEntityData.defineId(PlaneEntity.class, EntityDataSerializers.FLOAT);
-    public static final EntityDataAccessor<Quaternionf> Q = SynchedEntityData.defineId(PlaneEntity.class, EntityDataSerializers.QUATERNION);
+    public static final EntityDataAccessor<org.joml.Quaternionfc> Q = SynchedEntityData.defineId(PlaneEntity.class, EntityDataSerializers.QUATERNION);
     public static final EntityDataAccessor<Integer> THROTTLE = SynchedEntityData.defineId(PlaneEntity.class, EntityDataSerializers.INT);
     public static final EntityDataAccessor<Byte> PITCH_UP = SynchedEntityData.defineId(PlaneEntity.class, EntityDataSerializers.BYTE);
     public static final EntityDataAccessor<Byte> YAW_RIGHT = SynchedEntityData.defineId(PlaneEntity.class, EntityDataSerializers.BYTE);
@@ -144,7 +146,7 @@ public class PlaneEntity extends Entity implements IEntityWithComplexSpawn {
     }
 
     public Quaternionf getQ() {
-        return new Quaternionf(entityData.get(Q));
+        return new Quaternionf(new Quaternionf(entityData.get(Q)));
     }
 
     public void setQ(Quaternionf q) {
@@ -184,13 +186,13 @@ public class PlaneEntity extends Entity implements IEntityWithComplexSpawn {
     }
 
     @Override
-    public ItemStack getPickedResult(HitResult target) {
+    public ItemStack getPickResult() {
         return getItemStack();
     }
 
     public void setMaterial(String material) {
         entityData.set(MATERIAL, material);
-        Block block = BuiltInRegistries.BLOCK.get(Identifier.parse(material));
+        Block block = BuiltInRegistries.BLOCK.getValue(Identifier.parse(material));
         planksMaterial = block == null ? Blocks.OAK_PLANKS : block;
     }
 
@@ -216,7 +218,7 @@ public class PlaneEntity extends Entity implements IEntityWithComplexSpawn {
     }
 
     @Override
-    public InteractionResult interact(Player player, InteractionHand hand) {
+    public InteractionResult interact(Player player, InteractionHand hand, Vec3 location) {
         ItemStack itemStack = player.getItemInHand(hand);
         if (player.isShiftKeyDown() && itemStack.isEmpty()) {
             boolean hasPlayer = false;
@@ -233,7 +235,7 @@ public class PlaneEntity extends Entity implements IEntityWithComplexSpawn {
         }
 
         if (itemStack.getItem() == SimplePlanesItems.WRENCH.get()) {
-            if (!level().isClientSide) {
+            if (!level().isClientSide()) {
                 player.openMenu(new SimpleMenuProvider((id, inv, p) -> new ModifyUpgradesContainer(id, player.getInventory(), getId()),
                     Component.empty()), buf -> buf.writeVarInt(getId()));
                 return InteractionResult.CONSUME;
@@ -245,7 +247,7 @@ public class PlaneEntity extends Entity implements IEntityWithComplexSpawn {
             return InteractionResult.SUCCESS;
         }
 
-        if (!level().isClientSide) {
+        if (!level().isClientSide()) {
             return player.startRiding(this) ? InteractionResult.CONSUME : InteractionResult.FAIL;
         } else {
             return player.getRootVehicle() == getRootVehicle() ? InteractionResult.FAIL : InteractionResult.SUCCESS;
@@ -274,7 +276,7 @@ public class PlaneEntity extends Entity implements IEntityWithComplexSpawn {
         if (upgradeType.isEngine) {
             engineUpgrade = (EngineUpgrade) upgrade;
         }
-        if (!level().isClientSide) {
+        if (!level().isClientSide()) {
             PacketDistributor.sendToPlayersTrackingEntity(this,
                 new UpdateUpgradePacket(true, SimplePlanesRegistries.UPGRADE_TYPE.getKey(upgradeType), getId(), (ServerLevel) level()));
         }
@@ -287,14 +289,14 @@ public class PlaneEntity extends Entity implements IEntityWithComplexSpawn {
         if (upgradeType.isEngine) {
             engineUpgrade = (EngineUpgrade) upgrade;
         }
-        if (!level().isClientSide) {
+        if (!level().isClientSide()) {
             PacketDistributor.sendToPlayersTrackingEntity(this,
                 new UpdateUpgradePacket(true, SimplePlanesRegistries.UPGRADE_TYPE.getKey(upgradeType), getId(), (ServerLevel) level()));
         }
     }
 
     @Override
-    public boolean hurt(DamageSource source, float amount) {
+    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
         Entity entity = source.getDirectEntity();
         if (entity == getControllingPassenger() && entity instanceof Player player) {
             if (upgrades.get(SimplePlanesRegistries.UPGRADE_TYPE.getKey(SimplePlanesUpgrades.SHOOTER.get())) instanceof ShooterUpgrade shooterUpgrade) {
@@ -314,10 +316,10 @@ public class PlaneEntity extends Entity implements IEntityWithComplexSpawn {
         setTimeSinceHit(20);
         setDamageTaken(getDamageTaken() + 10 * amount);
 
-        if (isInvulnerableTo(source) || damageTimeout > 0) {
+        if (isInvulnerableToDamage(source) || damageTimeout > 0) {
             return false;
         }
-        if (level().isClientSide || isRemoved()) {
+        if (level().isClientSide() || isRemoved()) {
             return false;
         }
         int health = getHealth();
@@ -330,10 +332,10 @@ public class PlaneEntity extends Entity implements IEntityWithComplexSpawn {
         boolean isPlayer = source.getDirectEntity() instanceof Player;
         boolean creativePlayer = isPlayer && ((Player) source.getEntity()).getAbilities().instabuild;
         if (creativePlayer) {
-            kill();
+            kill((ServerLevel) level());
         } else if (getOnGround() && getHealth() <= 0) {
-            kill();
-            if (level().getGameRules().getBoolean(GameRules.RULE_DOENTITYDROPS)) {
+            kill((ServerLevel) level());
+            if (((ServerLevel) level()).getGameRules().get(GameRules.ENTITY_DROPS)) {
                 dropItem();
             }
         }
@@ -356,7 +358,7 @@ public class PlaneEntity extends Entity implements IEntityWithComplexSpawn {
 
     protected void dropItem() {
         ItemStack itemStack = getItemStack();
-        spawnAtLocation(itemStack).setInvulnerable(true);
+        spawnAtLocation((ServerLevel) level(), itemStack).setPermanentlyInvulnerable(true);
     }
 
     public boolean isPickable() {
@@ -373,7 +375,7 @@ public class PlaneEntity extends Entity implements IEntityWithComplexSpawn {
         yRotO = getYRot();
         xRotO = getXRot();
         prevRotationRoll = rotationRoll;
-        if (level().isClientSide) {
+        if (level().isClientSide()) {
             propellerRotationOld = propellerRotationNew;
             if (isPowered()) {
                 int throttle = getThrottle();
@@ -381,15 +383,15 @@ public class PlaneEntity extends Entity implements IEntityWithComplexSpawn {
             }
         }
 
-        if (level().isClientSide && getHealth() <= 0) {
+        if (level().isClientSide() && getHealth() <= 0) {
             level().addAlwaysVisibleParticle(ParticleTypes.LARGE_SMOKE, true, getX(), getY(), getZ(), 0.0, 0.005, 0.0);
         }
 
-        if (level().isClientSide && getTimeSinceHit() > 0) {
+        if (level().isClientSide() && getTimeSinceHit() > 0) {
             setTimeSinceHit(getTimeSinceHit() - 1);
         }
 
-        if (level().isClientSide && !isLocalInstanceAuthoritative()) {
+        if (level().isClientSide() && !isLocalInstanceAuthoritative()) {
             tickLerp();
             setDeltaMovement(Vec3.ZERO);
             tickDeltaRotation(getQ_Client());
@@ -421,7 +423,7 @@ public class PlaneEntity extends Entity implements IEntityWithComplexSpawn {
         }
 
         Quaternionf q;
-        if (level().isClientSide) {
+        if (level().isClientSide()) {
             q = getQ_Client();
         } else {
             q = getQ();
@@ -431,7 +433,7 @@ public class PlaneEntity extends Entity implements IEntityWithComplexSpawn {
 
         Vec3 oldMotion = getDeltaMovement();
 
-        if (level().isClientSide && isPowered() && getThrottle() > 0) {
+        if (level().isClientSide() && isPowered() && getThrottle() > 0) {
             PlaneSound.tryToPlay(this);
         }
 
@@ -475,7 +477,7 @@ public class PlaneEntity extends Entity implements IEntityWithComplexSpawn {
             }
             move(MoverType.SELF, motion);
             setOnGround(((motion.y()) == 0.0) ? onGroundOld : onGround());
-            if (horizontalCollision && !level().isClientSide && onGroundTicks <= 0) {
+            if (horizontalCollision && !level().isClientSide() && onGroundTicks <= 0) {
                 if (getHealth() <= 0) {
                     crash(16);
                 } else {
@@ -504,10 +506,10 @@ public class PlaneEntity extends Entity implements IEntityWithComplexSpawn {
         setQ(q);
         tickDeltaRotation(q);
 
-        if (level().isClientSide && isLocalInstanceAuthoritative()) {
+        if (level().isClientSide() && isLocalInstanceAuthoritative()) {
             setQ_Client(q);
 
-            PacketDistributor.sendToServer(new RotationPacket(getQ()));
+            net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new RotationPacket(getQ()));
         } else {
             ServerPlayer player = (ServerPlayer) getPlayer();
             if (player != null) {
@@ -520,7 +522,7 @@ public class PlaneEntity extends Entity implements IEntityWithComplexSpawn {
         if (getDamageTaken() > 0.0F) {
             setDamageTaken(getDamageTaken() - 1.0F);
         }
-        if (!level().isClientSide && getHealth() > getMaxHealth() & goldenHeartsTimeout > (getOnGround() ? 300 : 100)) {
+        if (!level().isClientSide() && getHealth() > getMaxHealth() & goldenHeartsTimeout > (getOnGround() ? 300 : 100)) {
             setHealth(getHealth() - 1);
             goldenHeartsTimeout = 0;
         }
@@ -548,7 +550,7 @@ public class PlaneEntity extends Entity implements IEntityWithComplexSpawn {
             upgrades.remove(name);
         }
 
-        if (!level().isClientSide) {
+        if (!level().isClientSide()) {
             if (tickCount % networkUpdateInterval == 0) {
                 upgrades.forEach((rl, upgrade) -> {
                     if (upgrade.updateClient) {
@@ -837,7 +839,11 @@ public class PlaneEntity extends Entity implements IEntityWithComplexSpawn {
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag compound) {
+    protected void readAdditionalSaveData(ValueInput input) {
+        readPlane(input.read(MapCodec.assumeMapUnsafe(CompoundTag.CODEC)).orElseGet(CompoundTag::new));
+    }
+
+    public void readPlane(CompoundTag compound) {
         if (compound.contains("max_speed")) {
             entityData.set(MAX_SPEED, compound.getFloatOr("max_speed", 0));
         }
@@ -868,9 +874,9 @@ public class PlaneEntity extends Entity implements IEntityWithComplexSpawn {
     }
 
     private void deserializeUpgrades(CompoundTag upgradesNBT) {
-        for (String key : upgradesNBT.getAllKeys()) {
+        for (String key : upgradesNBT.keySet()) {
             Identifier resourceLocation = Identifier.parse(key);
-            UpgradeType upgradeType = SimplePlanesRegistries.UPGRADE_TYPE.get(resourceLocation);
+            UpgradeType upgradeType = SimplePlanesRegistries.UPGRADE_TYPE.getValue(resourceLocation);
             if (upgradeType != null) {
                 Upgrade upgrade = upgradeType.instanceSupplier.apply(this);
                 upgrade.deserializeNBT(upgradesNBT.getCompoundOrEmpty(key));
@@ -883,7 +889,13 @@ public class PlaneEntity extends Entity implements IEntityWithComplexSpawn {
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag compound) {
+    protected void addAdditionalSaveData(ValueOutput output) {
+        CompoundTag compound = new CompoundTag();
+        writePlane(compound);
+        output.store(MapCodec.assumeMapUnsafe(CompoundTag.CODEC), compound);
+    }
+
+    public void writePlane(CompoundTag compound) {
         compound.putInt("health", entityData.get(HEALTH));
         compound.putInt("max_health", entityData.get(MAX_HEALTH));
         compound.putFloat("max_speed", entityData.get(MAX_SPEED));
@@ -915,7 +927,7 @@ public class PlaneEntity extends Entity implements IEntityWithComplexSpawn {
     }
 
     @Override
-    public boolean canBeCollidedWith() {
+    public boolean canBeCollidedWith(Entity other) {
         return true;
     }
 
@@ -923,7 +935,7 @@ public class PlaneEntity extends Entity implements IEntityWithComplexSpawn {
     public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
         super.onSyncedDataUpdated(key);
         if (MATERIAL.equals(key) && level().isClientSide()) {
-            Block block = BuiltInRegistries.BLOCK.get(Identifier.parse(entityData.get(MATERIAL)));
+            Block block = BuiltInRegistries.BLOCK.getValue(Identifier.parse(entityData.get(MATERIAL)));
             planksMaterial = block == null ? Blocks.OAK_PLANKS : block;
         } else if (Q.equals(key) && level().isClientSide() && !isLocalInstanceAuthoritative()) {
             if (firstTick) {
@@ -944,8 +956,7 @@ public class PlaneEntity extends Entity implements IEntityWithComplexSpawn {
     public static final TagKey<Block> FIREPROOF_MATERIALS_TAG = BlockTags.create(
         Identifier.fromNamespaceAndPath(SimplePlanesMod.MODID, "fireproof_materials"));
 
-    @Override
-    public boolean isInvulnerableTo(DamageSource source) {
+    private boolean isInvulnerableToDamage(DamageSource source) {
         if (source.is(DamageTypeTags.IS_EXPLOSION)) {
             return false;
         }
@@ -955,7 +966,7 @@ public class PlaneEntity extends Entity implements IEntityWithComplexSpawn {
         if (source.getDirectEntity() != null && source.getDirectEntity().isPassengerOfSameVehicle(this)) {
             return true;
         }
-        return super.isInvulnerableTo(source);
+        return isInvulnerableToBase(source);
     }
 
     @Override
@@ -979,15 +990,15 @@ public class PlaneEntity extends Entity implements IEntityWithComplexSpawn {
     }
 
     @Override
-    public boolean causeFallDamage(float fallDistance, float damageMultiplier, DamageSource p_146830_) {
+    public boolean causeFallDamage(double fallDistance, float damageMultiplier, DamageSource p_146830_) {
         if (degreesDifferenceAbs(rotationRoll, 0) > 45) {
-            crash(fallDistance * damageMultiplier);
+            crash((float) fallDistance * damageMultiplier);
         }
         return false;
     }
 
     public void crash(float damage) {
-        if (!level().isClientSide && isAlive()) {
+        if (!level().isClientSide() && isAlive()) {
             //TODO: should this additional damage event be here if the explosion itself hurts entities?
 //            for (Entity entity : getPassengers()) {
 //                float damageMod = Math.min(1, 1 - ((float) getHealth() / getMaxHealth()));
@@ -995,9 +1006,9 @@ public class PlaneEntity extends Entity implements IEntityWithComplexSpawn {
 //            }
 
             explode();
-            kill();
+            kill((ServerLevel) level());
 
-            if (level().getGameRules().getBoolean(GameRules.RULE_DOENTITYDROPS)) {
+            if (((ServerLevel) level()).getGameRules().get(GameRules.ENTITY_DROPS)) {
                 dropItem();
             }
         }
@@ -1069,9 +1080,9 @@ public class PlaneEntity extends Entity implements IEntityWithComplexSpawn {
                     ItemStack itemStack = getItemStack();
 
                     if (!player.addItem(itemStack)) {
-                        player.drop(itemStack, false);
+                        player.drop(itemStack, false, net.minecraft.util.Prediction.SERVER_ONLY);
                     }
-                    kill();
+                    kill((ServerLevel) level());
                     return player.position();
                 }
             }
@@ -1089,7 +1100,7 @@ public class PlaneEntity extends Entity implements IEntityWithComplexSpawn {
     public ItemStack getItemStack() {
         ItemStack itemStack = getItem().getDefaultInstance();
         CompoundTag compound = new CompoundTag();
-        addAdditionalSaveData(compound);
+        writePlane(compound);
         compound.putInt("health", entityData.get(MAX_HEALTH));
         compound.putBoolean("Used", true);
         itemStack.set(SimplePlanesComponents.ENTITY_TAG, compound);
@@ -1144,7 +1155,7 @@ public class PlaneEntity extends Entity implements IEntityWithComplexSpawn {
     }
 
     @Override
-    public void absMoveTo(double x, double y, double z, float yaw, float pitch) {
+    public void absSnapTo(double x, double y, double z, float yaw, float pitch) {
         double d0 = Mth.clamp(x, -3.0E7D, 3.0E7D);
         double d1 = Mth.clamp(z, -3.0E7D, 3.0E7D);
         xOld = d0;
@@ -1164,7 +1175,7 @@ public class PlaneEntity extends Entity implements IEntityWithComplexSpawn {
         if (isLocalInstanceAuthoritative()) {
             if (lerpSteps > 0) {
                 lerpSteps = 0;
-                absMoveTo(lerpX, lerpY, lerpZ, getYRot(), getXRot());
+                absSnapTo(lerpX, lerpY, lerpZ, getYRot(), getXRot());
             }
         }
     }
@@ -1214,7 +1225,7 @@ public class PlaneEntity extends Entity implements IEntityWithComplexSpawn {
 
     public void readUpdateUpgradePacket(Identifier upgradeID, ByteBuf buffer, boolean newUpgrade) {
         if (newUpgrade) {
-            UpgradeType upgradeType = SimplePlanesRegistries.UPGRADE_TYPE.get(upgradeID);
+            UpgradeType upgradeType = SimplePlanesRegistries.UPGRADE_TYPE.getValue(upgradeID);
             Upgrade upgrade = upgradeType.instanceSupplier.apply(this);
             upgrades.put(upgradeID, upgrade);
             if (upgradeType.isEngine) {
@@ -1251,7 +1262,7 @@ public class PlaneEntity extends Entity implements IEntityWithComplexSpawn {
         int upgradesSize = additionalData.readVarInt();
         for (int i = 0; i < upgradesSize; i++) {
             Identifier upgradeID = additionalData.readIdentifier();
-            UpgradeType upgradeType = SimplePlanesRegistries.UPGRADE_TYPE.get(upgradeID);
+            UpgradeType upgradeType = SimplePlanesRegistries.UPGRADE_TYPE.getValue(upgradeID);
             Upgrade upgrade = upgradeType.instanceSupplier.apply(this);
             upgrades.put(upgradeID, upgrade);
             if (upgradeType.isEngine) {
@@ -1267,7 +1278,7 @@ public class PlaneEntity extends Entity implements IEntityWithComplexSpawn {
             upgrade.onRemoved();
             upgrade.remove();
 
-            if (!level().isClientSide) {
+            if (!level().isClientSide()) {
                 PacketDistributor.sendToPlayersTrackingEntity(this, new SUpgradeRemovedPacket(upgradeID, getId()));
             }
         }
