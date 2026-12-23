@@ -1,11 +1,11 @@
 package xyz.przemyk.simpleplanes.upgrades.armor;
 
-import xyz.przemyk.simpleplanes.client.render.PlaneModel;
+import xyz.przemyk.simpleplanes.client.render.PlanePart;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 
-public class HeliArmorModel extends PlaneModel {
+public class HeliArmorModel extends PlanePart {
 	private final ModelPart Armor;
 
 	public HeliArmorModel(ModelPart root) {

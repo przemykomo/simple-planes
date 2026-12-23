@@ -1,11 +1,11 @@
 package xyz.przemyk.simpleplanes.upgrades.engines.furnace;
 
-import xyz.przemyk.simpleplanes.client.render.PlaneModel;
+import xyz.przemyk.simpleplanes.client.render.PlanePart;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 
-public class CargoFurnaceEngineModel extends PlaneModel {
+public class CargoFurnaceEngineModel extends PlanePart {
 
 	private final ModelPart FurnaceEngine;
 

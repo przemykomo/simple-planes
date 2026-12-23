@@ -1,11 +1,11 @@
 package xyz.przemyk.simpleplanes.upgrades.engines.liquid;
 
-import xyz.przemyk.simpleplanes.client.render.PlaneModel;
+import xyz.przemyk.simpleplanes.client.render.PlanePart;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 
-public class HeliLiquidEngineModel extends PlaneModel {
+public class HeliLiquidEngineModel extends PlanePart {
 	private final ModelPart LiquidEngine;
 
 	public HeliLiquidEngineModel(ModelPart root) {

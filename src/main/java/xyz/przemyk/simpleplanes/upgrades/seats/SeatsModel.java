@@ -1,11 +1,11 @@
 package xyz.przemyk.simpleplanes.upgrades.seats;
 
-import xyz.przemyk.simpleplanes.client.render.PlaneModel;
+import xyz.przemyk.simpleplanes.client.render.PlanePart;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 
-public class SeatsModel extends PlaneModel {
+public class SeatsModel extends PlanePart {
 	private final ModelPart Seats;
 
 	public SeatsModel(ModelPart root) {

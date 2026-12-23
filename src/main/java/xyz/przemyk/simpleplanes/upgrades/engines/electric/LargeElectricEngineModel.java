@@ -1,11 +1,11 @@
 package xyz.przemyk.simpleplanes.upgrades.engines.electric;
 
-import xyz.przemyk.simpleplanes.client.render.PlaneModel;
+import xyz.przemyk.simpleplanes.client.render.PlanePart;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 
-public class LargeElectricEngineModel extends PlaneModel {
+public class LargeElectricEngineModel extends PlanePart {
 	private final ModelPart ElectricalEngine;
 
 	public LargeElectricEngineModel(ModelPart root) {

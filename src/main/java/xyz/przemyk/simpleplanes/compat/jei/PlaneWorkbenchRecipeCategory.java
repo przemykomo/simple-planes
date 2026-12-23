@@ -35,10 +35,8 @@ public class PlaneWorkbenchRecipeCategory extends AbstractRecipeCategory<PlaneWo
     public void setRecipe(IRecipeLayoutBuilder builder, PlaneWorkbenchRecipe recipe, IFocusGroup focuses) {
         BuiltInRegistries.BLOCK.get(PlaneWorkbenchContainer.PLANE_MATERIALS_TAG).ifPresent(tag -> {
             Stream<ItemStack> materialStackStream = tag.stream().map(block -> new ItemStack(block.value(), recipe.materialAmount()));
-            builder.addInputSlot(1, 1).addIngredients(
-                Ingredient.of(Arrays.stream(recipe.ingredient().getItems()).map(itemStack ->
-                    new ItemStack(itemStack.getItem(), recipe.ingredientAmount())))).setStandardSlotBackground();
-            builder.addInputSlot(50, 1).addIngredients(Ingredient.of(materialStackStream)).setStandardSlotBackground();
+            builder.addInputSlot(1, 1).addItemStacks(recipe.ingredient().items().map(item -> new ItemStack(item, recipe.ingredientAmount())).toList()).setStandardSlotBackground();
+            builder.addInputSlot(50, 1).addItemStacks(materialStackStream.toList()).setStandardSlotBackground();
             builder.addOutputSlot(108, 1).addItemStack(recipe.resultStack()).setStandardSlotBackground();
         });
     }

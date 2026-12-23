@@ -46,7 +46,7 @@ public class SimplePlanesConfig {
                 .defineInRange("liquid_engine_capacity", 4000, 1, Integer.MAX_VALUE);
 
         COMMON_BUILDER.pop();
-        modContainer.registerConfig(ModConfig.Type.COMMON, COMMON_BUILDER.build());
+        modContainer.registerConfig(ModConfig.Type.LOCAL, COMMON_BUILDER.build());
 
         ModConfigSpec.Builder CLIENT_BUILDER = new ModConfigSpec.Builder();
         CLIENT_BUILDER.comment("Planes client settings").push("general_client");

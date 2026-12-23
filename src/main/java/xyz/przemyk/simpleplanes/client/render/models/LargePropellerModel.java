@@ -1,13 +1,13 @@
 package xyz.przemyk.simpleplanes.client.render.models;
 
-import xyz.przemyk.simpleplanes.client.render.PlaneModel;
+import xyz.przemyk.simpleplanes.client.render.PlanePart;
 import xyz.przemyk.simpleplanes.client.render.PlaneRenderState;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 
 
-public class LargePropellerModel extends PlaneModel {
+public class LargePropellerModel extends PlanePart {
 	private final ModelPart IronPropeller;
 	private final ModelPart bone;
 

@@ -1,5 +1,6 @@
 package xyz.przemyk.simpleplanes.container.slots;
 
+import xyz.przemyk.simpleplanes.misc.Fuel;
 import xyz.przemyk.simpleplanes.container.InventoryHandler;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -14,6 +15,6 @@ public class FuelSlot extends HandlerSlot {
 
     @Override
     public boolean mayPlace(@Nonnull ItemStack stack) {
-        return stack.getBurnTime(RecipeType.SMELTING, player.level().fuelValues()) > 0;
+        return Fuel.isFuel(stack);
     }
 }

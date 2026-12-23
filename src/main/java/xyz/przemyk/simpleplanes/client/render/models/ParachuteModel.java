@@ -1,11 +1,11 @@
 package xyz.przemyk.simpleplanes.client.render.models;
 
-import xyz.przemyk.simpleplanes.client.render.PlaneModel;
+import xyz.przemyk.simpleplanes.client.render.PlanePart;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 
-public class ParachuteModel extends PlaneModel {
+public class ParachuteModel extends PlanePart {
 
 	private final ModelPart material;
 	private final ModelPart bb_main;

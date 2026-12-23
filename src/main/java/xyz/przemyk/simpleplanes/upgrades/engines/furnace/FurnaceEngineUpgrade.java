@@ -1,5 +1,6 @@
 package xyz.przemyk.simpleplanes.upgrades.engines.furnace;
 
+import xyz.przemyk.simpleplanes.misc.Fuel;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.client.Minecraft;
@@ -42,7 +43,7 @@ public class FurnaceEngineUpgrade extends EngineUpgrade {
             updateClient();
         } else if (planeEntity.getThrottle() > 0) {
             ItemStack itemStack = itemStackHandler.getStackInSlot(0);
-            int itemBurnTime = planeEntity.level().fuelValues().burnDuration(itemStack);
+            int itemBurnTime = Fuel.burnTime((ServerLevel) planeEntity.level(), planeEntity.blockPosition(), itemStack);
             if (itemBurnTime > 0) {
                 burnTimeTotal = itemBurnTime;
                 burnTime = itemBurnTime;

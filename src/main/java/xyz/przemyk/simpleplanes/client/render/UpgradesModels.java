@@ -25,8 +25,8 @@ public class UpgradesModels {
 
     public static final HashMap<UpgradeType, ModelEntry> MODEL_ENTRIES = new HashMap<>();
 
-    public record ModelEntry(PlaneModel normal, Identifier normalTexture,
-                             PlaneModel large, Identifier largeTexture,
-                             PlaneModel heli, Identifier heliTexture,
-                             PlaneModel cargo, Identifier cargoTexture) {}
+    public record ModelEntry(PlanePart normal, Identifier normalTexture,
+                             PlanePart large, Identifier largeTexture,
+                             PlanePart heli, Identifier heliTexture,
+                             PlanePart cargo, Identifier cargoTexture) {}
 }

@@ -1,11 +1,11 @@
 package xyz.przemyk.simpleplanes.upgrades.armor;
 
-import xyz.przemyk.simpleplanes.client.render.PlaneModel;
+import xyz.przemyk.simpleplanes.client.render.PlanePart;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 
-public class ArmorModel extends PlaneModel {
+public class ArmorModel extends PlanePart {
 	private final ModelPart bb_main;
 
 	public ArmorModel(ModelPart root) {

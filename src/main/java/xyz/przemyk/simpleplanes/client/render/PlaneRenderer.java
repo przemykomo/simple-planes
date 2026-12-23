@@ -27,13 +27,13 @@ import java.util.Map;
 
 public class PlaneRenderer<T extends PlaneEntity> extends EntityRenderer<T, PlaneRenderState> {
 
-    protected final PlaneModel propellerModel;
-    protected final PlaneModel planeEntityModel;
-    protected final PlaneModel planeMetalModel;
+    protected final PlanePart propellerModel;
+    protected final PlanePart planeEntityModel;
+    protected final PlanePart planeMetalModel;
     protected final Identifier metalTexture;
     protected final Identifier propellerTexture;
 
-    public PlaneRenderer(EntityRendererProvider.Context context, PlaneModel planeModel, PlaneModel planeMetalModel, PlaneModel propellerModel, float shadowSize, Identifier metalTexture, Identifier propellerTexture) {
+    public PlaneRenderer(EntityRendererProvider.Context context, PlanePart planeModel, PlanePart planeMetalModel, PlanePart propellerModel, float shadowSize, Identifier metalTexture, Identifier propellerTexture) {
         super(context);
         this.propellerModel = propellerModel;
         this.planeEntityModel = planeModel;

@@ -1,12 +1,12 @@
 package xyz.przemyk.simpleplanes.upgrades.shooter;
 
-import xyz.przemyk.simpleplanes.client.render.PlaneModel;
+import xyz.przemyk.simpleplanes.client.render.PlanePart;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 
 
-public class LargeShooterModel extends PlaneModel {
+public class LargeShooterModel extends PlanePart {
 	private final ModelPart Shooter;
 
 	public LargeShooterModel(ModelPart root) {

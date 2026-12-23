@@ -1,7 +1,6 @@
 //package xyz.przemyk.simpleplanes.compat;
 //
-//import xyz.przemyk.simpleplanes.container.InventoryHandler;
-import com.mrcrayfish.guns.Config;
+//import com.mrcrayfish.guns.Config;
 //import com.mrcrayfish.guns.common.Gun;
 //import com.mrcrayfish.guns.common.ProjectileManager;
 //import com.mrcrayfish.guns.entity.ProjectileEntity;
@@ -12,7 +11,7 @@ import com.mrcrayfish.guns.Config;
 //import com.mrcrayfish.guns.item.IAmmo;
 //import com.mrcrayfish.guns.network.PacketHandler;
 //import com.mrcrayfish.guns.network.message.S2CMessageGunSound;
-//import net.minecraft.resources.Identifier;
+//import net.minecraft.resources.ResourceLocation;
 //import net.minecraft.sounds.SoundSource;
 //import net.minecraft.world.entity.Entity;
 //import net.minecraft.world.entity.player.Player;
@@ -23,7 +22,7 @@ import com.mrcrayfish.guns.Config;
 //import net.minecraft.world.phys.HitResult;
 //import net.minecraft.world.phys.Vec3;
 //import net.minecraftforge.eventbus.api.SubscribeEvent;
-//import net.minecraftforge.items.InventoryHandler;
+//import net.minecraftforge.items.ItemStackHandler;
 //import net.minecraftforge.network.PacketDistributor;
 //import net.minecraftforge.registries.ForgeRegistries;
 //import xyz.przemyk.simpleplanes.entities.PlaneEntity;
@@ -48,7 +47,7 @@ import com.mrcrayfish.guns.Config;
 //    public static final ItemStack grenadeLauncherDummy = ModItems.GRENADE_LAUNCHER.get().getDefaultInstance();
 //    public static final ItemStack bazookaDummy = ModItems.BAZOOKA.get().getDefaultInstance();
 //
-//    public static void shooterBehaviour(Item ammoItem, InventoryHandler itemStackHandler, Level level, Player player, Vec3 motion, double x, double y, double z) {
+//    public static void shooterBehaviour(Item ammoItem, ItemStackHandler itemStackHandler, Level level, Player player, Vec3 motion, double x, double y, double z) {
 //        if (ammoItem instanceof IAmmo) {
 //            ItemStack gunDummy;
 //            if (ModItems.BASIC_BULLET.get() == ammoItem) {
@@ -75,8 +74,8 @@ import com.mrcrayfish.guns.Config;
 //            projectile.setDeltaMovement(motion.x * speed, motion.y * speed, motion.z * speed);
 //            level.addFreshEntity(projectile);
 //
-//            if (!level.isClientSide()) {
-//                Identifier fireSound = gun.getSounds().getFire();
+//            if (!level.isClientSide) {
+//                ResourceLocation fireSound = gun.getSounds().getFire();
 //                if (fireSound != null) {
 //                    double posX = player.getX();
 //                    double posY = player.getY();
