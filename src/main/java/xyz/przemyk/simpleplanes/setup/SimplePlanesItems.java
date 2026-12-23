@@ -58,8 +58,8 @@ public class SimplePlanesItems {
     public static final Supplier<Item> LIQUID_ENGINE = ITEMS.registerItem("liquid_engine", properties -> new DescriptionItem(properties, Component.translatable(SimplePlanesMod.MODID + ".press_key", Component.keybind("key.plane_inventory_open.desc"))));
 
     public static final Supplier<Item> WRENCH = ITEMS.registerItem("wrench", properties -> new Item(properties));
-    public static final Supplier<BlockItem> PLANE_WORKBENCH = ITEMS.register("plane_workbench", () -> new BlockItem(SimplePlanesBlocks.PLANE_WORKBENCH_BLOCK.get(), new Item.Properties()));
-    public static final Supplier<BlockItem> CHARGING_STATION = ITEMS.register("charging_station", () -> new BlockItem(SimplePlanesBlocks.CHARGING_STATION_BLOCK.get(), new Item.Properties()));
+    public static final Supplier<BlockItem> PLANE_WORKBENCH = ITEMS.registerItem("plane_workbench", properties -> new BlockItem(SimplePlanesBlocks.PLANE_WORKBENCH_BLOCK.get(), properties.useBlockDescriptionPrefix()));
+    public static final Supplier<BlockItem> CHARGING_STATION = ITEMS.registerItem("charging_station", properties -> new BlockItem(SimplePlanesBlocks.CHARGING_STATION_BLOCK.get(), properties.useBlockDescriptionPrefix()));
 
     public static final Supplier<PlaneItem> PLANE_ITEM = ITEMS.registerItem("plane", properties -> new PlaneItem(properties, SimplePlanesEntities.PLANE));
     public static final Supplier<PlaneItem> LARGE_PLANE_ITEM = ITEMS.registerItem("large_plane", properties -> new PlaneItem(properties, SimplePlanesEntities.LARGE_PLANE));
