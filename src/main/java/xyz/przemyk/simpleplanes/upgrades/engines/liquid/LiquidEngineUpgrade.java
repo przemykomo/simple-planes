@@ -62,8 +62,9 @@ public class LiquidEngineUpgrade extends EngineUpgrade {
 
             if (itemStackHandler.getStackInSlot(1).isEmpty()) {
                 ItemStack itemStack = itemStackHandler.getStackInSlot(0);
-                ItemAccess access = ItemAccess.forStack(itemStack.copy());
-                ResourceHandler<FluidResource> container = access.getCapability(Capabilities.Fluid.ITEM);
+                // an empty slot has no item to ask
+                ItemAccess access = itemStack.isEmpty() ? null : ItemAccess.forStack(itemStack.copy());
+                ResourceHandler<FluidResource> container = access == null ? null : access.getCapability(Capabilities.Fluid.ITEM);
                 if (container != null) {
                     // an empty container is filled from the tank, a full one is poured into it
                     if (FluidUtil.getStack(container, 0).isEmpty()) {
